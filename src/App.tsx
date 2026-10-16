@@ -881,7 +881,6 @@ export default function App() {
                 <a href={BRAND.robertPhoneHref}>Robert · {BRAND.robertPhone}</a>
               </div>
               <img className="contact-photo" src={WORK_MEDIA[2].img} alt="" width="720" height="900" loading="lazy" decoding="async" />
-              <a className="contact-instagram" href={BRAND.instagram} target="_blank" rel="noreferrer">Instagram {BRAND.instagramLabel}</a>
             </div>
             <div className="contact-form">
               <h3>{c.form.title.join(' ')}</h3>

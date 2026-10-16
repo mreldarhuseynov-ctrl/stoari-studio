@@ -184,9 +184,8 @@ h2 { text-wrap: balance; }
 .contact-whatsapp:hover { background: var(--ink); color: var(--bg); }
 .contact-whatsapp svg { width: 20px; height: 20px; flex: none; stroke: currentColor; stroke-width: 1.5; }
 .contact-direct { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 12px; }
-.contact-direct a, .contact-instagram { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: 14px; text-underline-offset: 4px; }
+.contact-direct a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: 14px; text-underline-offset: 4px; }
 .contact-photo { display: block; width: 100%; height: auto; aspect-ratio: 16/7; object-fit: cover; object-position: center 44%; margin-top: 24px; border-radius: var(--radius-card); }
-.contact-instagram { margin-top: 8px; color: var(--muted-strong); font-size: 13px; }
 .contact-form { padding: 32px; background: #fbf9f4; border-radius: var(--radius-card); }
 .contact-form h3 { margin: 0; font: 500 24px/1.25 var(--body-face); letter-spacing: -0.015em; }
 #contact .enq { display: grid; gap: 20px; margin: 12px 0 0; max-width: none; }
@@ -219,7 +218,7 @@ h2 { text-wrap: balance; }
   #contact .contact-layout { grid-template-columns: 1fr; gap: 28px; }
   #contact h2 { font-size: 36px; max-width: 18ch; }
   .contact-lede { margin-top: 16px; margin-bottom: 20px; }
-  .contact-photo, .contact-instagram { display: none; }
+  .contact-photo { display: none; }
   .contact-form { padding: 24px; }
   #contact .enq .erow { grid-template-columns: 1fr; gap: 0; }
 }

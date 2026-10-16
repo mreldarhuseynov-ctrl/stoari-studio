@@ -39,9 +39,6 @@ export const BRAND = {
   phoneHref: 'tel:+34610826619',
   robertPhone: '+34 695 811 830',
   robertPhoneHref: 'tel:+34695811830',
-  /** Clean URL: the igsh/utm parameters on a shared link are QR tracking. */
-  instagram: 'https://www.instagram.com/stoaristudio',
-  instagramLabel: '@stoaristudio',
   /**
    * The enquiry form collects a name, a company and a property from visitors
    * in Spain, which makes it personal data under the GDPR and the LOPDGDD: it
