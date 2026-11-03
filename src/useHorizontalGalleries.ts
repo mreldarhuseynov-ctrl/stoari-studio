@@ -1,10 +1,16 @@
 import { useEffect } from 'react'
 import { cardOffset, galleryOffset } from './galleryGeometry'
 
-/** Native page scroll moves each rail; wheel and touch gestures stay native. */
+/**
+ * On a desktop, native page scroll moves each rail; wheel gestures stay native.
+ * On a phone or tablet the rail is not pinned: the page scrolls past it and a
+ * finger swipes it sideways, as an ordinary carousel.
+ */
 export function useHorizontalGalleries(language: string) {
   useEffect(() => {
     const still = matchMedia('(prefers-reduced-motion: reduce)')
+    const touch = matchMedia('(max-width: 820px), (pointer: coarse)')
+    const loose = () => still.matches || touch.matches
     const rigs = [...document.querySelectorAll<HTMLElement>('.hpin')].map((pin) => ({
       pin,
       stage: pin.querySelector<HTMLElement>('.hstage')!,
@@ -39,9 +45,9 @@ export function useHorizontalGalleries(language: string) {
       measuring = true
       document.documentElement.style.setProperty('--bleed-w', `${document.documentElement.clientWidth}px`)
       for (const r of rigs) {
-        r.pin.classList.toggle('on', !still.matches)
+        r.pin.classList.toggle('on', !loose())
         r.track.style.transform = ''
-        r.distance = still.matches ? 0 : Math.max(0, r.track.scrollWidth - r.stage.clientWidth)
+        r.distance = loose() ? 0 : Math.max(0, r.track.scrollWidth - r.stage.clientWidth)
         // In a very short landscape viewport, keep captions and controls reachable.
         if (r.stage.offsetHeight > innerHeight - 104) {
           r.pin.classList.remove('on')
@@ -70,7 +76,12 @@ export function useHorizontalGalleries(language: string) {
       if (!r || !button) return
       const cards = [...r.track.children] as HTMLElement[]
       const end = r.distance || Math.max(0, r.track.scrollWidth - r.track.clientWidth)
-      const targets = cards.map((card) => cardOffset(card.offsetLeft, card.offsetWidth, r.stage.clientWidth, end))
+      // A swiped strip snaps each card's start to the gutter; a centred target
+      // would be pulled back to the snap point it just left.
+      const gutter = parseFloat(getComputedStyle(r.track).scrollPaddingLeft) || 0
+      const targets = cards.map((card) => r.distance
+        ? cardOffset(card.offsetLeft, card.offsetWidth, r.stage.clientWidth, end)
+        : Math.min(end, Math.max(0, card.offsetLeft - gutter)))
       const next = button.hasAttribute('data-gallery-next')
       const target = next
         ? targets.find((x) => x > r.offset + 4) ?? end
@@ -105,6 +116,7 @@ export function useHorizontalGalleries(language: string) {
     addEventListener('scroll', onScroll, { passive: true })
     addEventListener('resize', requestMeasure)
     still.addEventListener('change', measure)
+    touch.addEventListener('change', measure)
     return () => {
       cancelAnimationFrame(frame)
       cancelAnimationFrame(resizeFrame)
@@ -113,6 +125,7 @@ export function useHorizontalGalleries(language: string) {
       removeEventListener('scroll', onScroll)
       removeEventListener('resize', requestMeasure)
       still.removeEventListener('change', measure)
+      touch.removeEventListener('change', measure)
       for (const r of rigs) {
         r.pin.removeEventListener('click', onClick)
         r.track.removeEventListener('focusin', onFocus)

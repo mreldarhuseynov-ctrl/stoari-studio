@@ -869,6 +869,14 @@ h2 {
   will-change: transform;
 }
 
+/* Unpinned on phones and tablets: the row is a plain swiped strip, still run
+   to the edge of the screen, so the cards start and end at the gutter as the
+   films do. */
+.hpin:not(.on) .works {
+  padding-inline: var(--gut);
+  scroll-padding-left: var(--gut);
+}
+
 .hpin.on .films {
   width: max-content;
   overflow: visible;
