@@ -43,24 +43,30 @@ const heroPoster = (variant: HeroVariant) =>
 const REEL = { src: asset('v2/hero-montage.mp4'), poster: asset('v2/hero-montage-poster.jpg') }
 
 /** Generated work is always marked. */
-const AI_WORK = new Set(['01', '05'])
+const AI_WORK = new Set(['05'])
 const isAiFilm = (film: Film) => film.kind === 'ai' || film.kind === 'build'
 type WorkMedia = (typeof WORK_MEDIA)[number]
 /**
- * The agent film runs a caption across every shot (and names his company), so
- * 06 gets a still cropped above it and no loop; 03's loop is cut before its
- * captioned agent. Both are built by scripts/make-montage.py.
+ * The projects this layout shows, in order. 01 (a visualisation) and 06 (an
+ * agent film) stay in content.ts for the first layout only.
  */
-const workCover = (m: WorkMedia) => (m.n === '06' ? asset('v2/agent-cover.webp') : m.img)
-const workLoop = (m: WorkMedia) =>
-  m.n === '06' ? null : m.n === '03' ? asset('v2/alfa-interiors-loop.mp4') : m.clip
-/** 01's first frame is the generated site crew; the project reads well from frame two. */
-const workFrames = (m: WorkMedia, caps: string[]) =>
-  m.frames.map((src, i) => ({ src, cap: caps[i] })).filter((_, i) => !(m.n === '01' && i === 0))
+const SHOWN_WORK = ['02', '03', '04', '05']
+const WORK = WORK_MEDIA.map((m, index) => ({ m, index })).filter(({ m }) => SHOWN_WORK.includes(m.n))
+/**
+ * Card media at full size in the card's own shape: 3:2 on wide screens and
+ * 4:5 on phones, where the CSS switches. Built by scripts/make-montage.py
+ * (02, 03) and scripts/upscale-cards.py (04, 05).
+ */
+const PHONE = '(max-width: 767px)'
+const cardMedia = (m: WorkMedia, phone: boolean) => {
+  const base = asset(`v2/card-${m.n}-${phone ? 'tall' : 'wide'}`)
+  return { img: `${base}.webp`, clip: `${base}.mp4` }
+}
+const workFrames = (m: WorkMedia, caps: string[]) => m.frames.map((src, i) => ({ src, cap: caps[i] }))
 
 const serviceShot = (n: string, lang: Lang) =>
   ({
-    '01': { src: asset('v2/agent-room.webp') },
+    '01': { src: asset('v2/svc-social.webp') },
     '02': { src: asset('works/03-alfa-interiors.webp') },
     '03': { src: asset('works/04-marina.webp') },
     '04': { src: asset('works/01-madronal.webp'), ai: true },
@@ -78,10 +84,11 @@ const KINDS = (['villas', 'fpv', 'cars', 'agents', 'build', 'ai'] as Kind[]).fil
   FILMS.some((film) => film.kind === k),
 )
 
+/** Artur's picture is cut from his character sheet (made by AI from his photos), so it carries the AI mark. */
 const TEAM = [
-  { name: 'Eldar', img: 'team/eldar.webp' },
-  { name: 'Robert', img: 'team/robert.webp' },
-  { name: 'Artur · FPV', img: '' },
+  { name: 'Eldar', img: 'team/eldar.webp', ai: false },
+  { name: 'Robert', img: 'team/robert.webp', ai: false },
+  { name: 'Artur · FPV', img: 'team/artur.webp', ai: true },
 ]
 const INSTAGRAM = 'https://www.instagram.com/stoaristudio/'
 const waLink = (text: string) => `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(text)}`
@@ -143,6 +150,7 @@ export default function Site() {
   const [player, setPlayer] = useState<PlayerState | null>(null)
   const [service, setService] = useState('')
   const [heroVariant, setHeroVariant] = useState(heroKind)
+  const [phone, setPhone] = useState(() => matchMedia(PHONE).matches)
   const [heroPaused, setHeroPaused] = useState(false)
   const [filmKind, setFilmKind] = useState<Kind | 'all'>('all')
   const [allFilms, setAllFilms] = useState(false)
@@ -201,6 +209,14 @@ export default function Site() {
     const update = () => setHeroVariant(heroKind())
     queries.forEach((q) => q.addEventListener('change', update))
     return () => queries.forEach((q) => q.removeEventListener('change', update))
+  }, [])
+
+  // The work cards swap to their 4:5 cut where the CSS does.
+  useEffect(() => {
+    const query = matchMedia(PHONE)
+    const update = () => setPhone(query.matches)
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
   }, [])
 
   // The giant title is set to fill the column exactly, in every language.
@@ -505,39 +521,37 @@ export default function Site() {
               <p className="label">{v.work.label}</p>
               <p className="text-lg">{v.work.text}</p>
               <span className="mono work-year">
-                {v.work.year} — {String(WORK_MEDIA.length).padStart(2, '0')}
+                {v.work.year} — {String(WORK.length).padStart(2, '0')}
               </span>
             </div>
           </div>
           <ul className="work-list">
-            {WORK_MEDIA.map((m, i) => {
-              const item = c.works.items[i]
-              const loop = workLoop(m)
+            {WORK.map(({ m, index }, i) => {
+              const item = c.works.items[index]
+              const media = cardMedia(m, phone)
               return (
                 <li className="work-item" key={m.n}>
                   <button
                     type="button"
                     className="work-card"
-                    onClick={() => setProject(i)}
+                    onClick={() => setProject(index)}
                     aria-label={`${item.t}, ${item.k} — ${v.work.hover}`}
                   >
                     <span className="work-media">
-                      <img src={workCover(m)} alt="" loading="lazy" />
-                      {loop && (
-                        <video
-                          data-autoplay
-                          muted
-                          loop
-                          playsInline
-                          preload="none"
-                          poster={workCover(m)}
-                          src={loop}
-                          aria-hidden="true"
-                        />
-                      )}
+                      <img src={media.img} alt="" loading="lazy" />
+                      <video
+                        data-autoplay
+                        muted
+                        loop
+                        playsInline
+                        preload="none"
+                        poster={media.img}
+                        src={media.clip}
+                        aria-hidden="true"
+                      />
                       <span className="work-tags">
                         <span className="chip">
-                          {m.n}
+                          {String(i + 1).padStart(2, '0')}
                           {AI_WORK.has(m.n) && ' · AI'}
                         </span>
                         <span className="chip">{item.s}</span>
@@ -578,7 +592,10 @@ export default function Site() {
                 <div className="orbit-ring">
                   {TEAM.map((member, i) => (
                     <span className="orbit-av" key={member.name} style={{ '--a': `${i * 120}deg` } as CSSProperties}>
-                      <span>{member.img ? <img src={asset(member.img)} alt="" /> : <Icon name="fpv" />}</span>
+                      <span>
+                        <img src={asset(member.img)} alt="" />
+                        {member.ai && <em className="orbit-ai">AI</em>}
+                      </span>
                     </span>
                   ))}
                 </div>
@@ -638,7 +655,7 @@ export default function Site() {
               loop
               playsInline
               preload="none"
-              poster={asset('films/villa-nora.webp')}
+              poster={asset('v2/about-poster.jpg')}
               src={asset('v2/about-loop.mp4')}
               aria-hidden="true"
             />
@@ -647,7 +664,9 @@ export default function Site() {
             <figure data-reveal>
               <blockquote className="quote">{v.about.quote}</blockquote>
               <figcaption className="quote-by">
-                <img src={asset('team/eldar.webp')} alt="" />
+                <span className="quote-mark" aria-hidden="true">
+                  <Mark />
+                </span>
                 <span>
                   <strong>{v.about.author}</strong>
                   <span>{v.about.role}</span>

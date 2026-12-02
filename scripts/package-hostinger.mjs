@@ -23,12 +23,16 @@ await access('dist/api/mail-transport.php')
 await access('dist/api/vendor/autoload.php')
 await access('dist/api/.htaccess')
 await access('dist/.htaccess')
-// The home page media is rebuilt locally (python3 scripts/make-montage.py) and
-// kept out of git, so a machine without it would ship an empty hero.
+// The home page media is rebuilt locally (python3 scripts/make-montage.py and
+// scripts/upscale-cards.py) and kept out of git, so a machine without it
+// would ship an empty hero and blank work cards.
+const cards = ['02', '03', '04', '05'].flatMap((n) =>
+  ['wide', 'tall'].flatMap((shape) => [`card-${n}-${shape}.mp4`, `card-${n}-${shape}.webp`]),
+)
 for (const file of [
   'hero-montage.mp4', 'hero-montage-landscape.mp4', 'hero-montage-portrait.mp4',
-  'hero-montage-poster.jpg', 'hero-montage-poster-portrait.jpg', 'about-loop.mp4',
-  'agent-cover.webp', 'agent-room.webp', 'alfa-interiors-loop.mp4',
+  'hero-montage-poster.jpg', 'hero-montage-poster-portrait.jpg', 'about-loop.mp4', 'about-poster.jpg',
+  'svc-social.webp', ...cards,
 ]) {
   await access(`dist/v2/${file}`)
 }

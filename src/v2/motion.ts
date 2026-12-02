@@ -56,7 +56,7 @@ export function initMotion(root: HTMLElement): Motion {
           workTilt(root, desktop),
           fine ? cursorPill(root) : undefined,
           chat(root),
-          aboutBlur(root),
+          aboutZoom(root),
           desktop ? showreel(root) : undefined,
           odometers(root),
         ]
@@ -218,16 +218,19 @@ function chat(root: HTMLElement): Cleanup {
   })
 }
 
-/** The About film comes into focus as it reaches the middle of the screen. */
-function aboutBlur(root: HTMLElement): Cleanup {
+/**
+ * The About film settles as it reaches the middle of the screen. Only the
+ * zoom moves: the picture stays sharp the whole way (a blur-in read as a
+ * soft, low-quality film).
+ */
+function aboutZoom(root: HTMLElement): Cleanup {
   const box = root.querySelector('.about-media')
   const film = box?.querySelector('video')
   if (!box || !film) return
   gsap.fromTo(
     film,
-    { filter: 'blur(26px)', scale: 1.16 },
+    { scale: 1.16 },
     {
-      filter: 'blur(0px)',
       scale: 1,
       ease: 'none',
       scrollTrigger: { trigger: box, start: 'top bottom', end: 'center 58%', scrub: true },

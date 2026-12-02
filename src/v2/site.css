@@ -1,7 +1,9 @@
 /*
  * STOARI — second layout. An editorial one-pager: warm paper, one ink, big
- * tight type, framed films with soft corners and a single gold accent taken
- * from the brand. Motion lives in motion.ts; this file only sets the stage.
+ * tight type, framed films with soft corners, and only the logo's own two
+ * colours: black and white. No accent colour (Eldar, 2 Dec 2026: the gold
+ * read as a stock template). Motion lives in motion.ts; this file only sets
+ * the stage.
  */
 
 :root {
@@ -14,8 +16,6 @@
   --grey-2: #a3a29b;
   --line: rgba(10, 10, 10, 0.12);
   --line-light: rgba(255, 255, 255, 0.16);
-  --gold: #a37316;
-  --gold-2: #d6a443;
   --r-sm: 0.75rem;
   --r-md: 1rem;
   --r-lg: 1.25rem;
@@ -128,7 +128,7 @@ ol {
 }
 
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid currentColor;
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -182,7 +182,7 @@ ol {
   content: '';
   width: 0.5em;
   height: 0.72em;
-  background: var(--gold);
+  background: currentColor;
   flex: none;
 }
 
@@ -401,7 +401,7 @@ button:hover > .roll > span {
   display: block;
   height: 100%;
   width: 100%;
-  background: var(--gold-2);
+  background: #fff;
   transform: scaleX(0);
   transform-origin: 0 50%;
 }
@@ -716,7 +716,7 @@ button:hover > .roll > span {
   height: 1.1em;
   line-height: 1.1em;
   white-space: nowrap;
-  color: var(--gold);
+  color: var(--grey);
 }
 
 @keyframes words {
@@ -1298,7 +1298,7 @@ button:hover > .roll > span {
 .why-mark {
   width: 2.75rem;
   height: 2.75rem;
-  color: var(--gold-2);
+  color: #fff;
 }
 
 .card-cap {
@@ -1328,7 +1328,7 @@ button:hover > .roll > span {
 
 .orbit::after {
   inset: 22%;
-  border: 1px dashed rgba(163, 115, 22, 0.45);
+  border: 1px dashed rgba(10, 10, 10, 0.18);
 }
 
 .orbit-ring {
@@ -1363,6 +1363,35 @@ button:hover > .roll > span {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* The picture is clipped itself, so the AI mark can sit on the rim. */
+.orbit-av > span {
+  position: relative;
+  overflow: visible;
+}
+
+.orbit-av img {
+  border-radius: 50%;
+}
+
+/* Artur's picture comes from an AI character sheet: marked like the films. */
+.orbit-ai {
+  position: absolute;
+  bottom: -0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.1rem 0.36rem;
+  border-radius: 999px;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--card);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
 }
 
 .orbit-av svg {
@@ -1535,11 +1564,20 @@ button:hover > .roll > span {
   margin-top: 1.75rem;
 }
 
-.quote-by img {
+.quote-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
   width: 3.2rem;
   height: 3.2rem;
   border-radius: 50%;
-  object-fit: cover;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.quote-mark svg {
+  width: 1.35rem;
+  height: 1.35rem;
 }
 
 .quote-by strong {
@@ -1976,16 +2014,14 @@ button:hover > .roll > span {
   line-height: 1.35;
 }
 
+/* A short rule in the text colour, not a coloured dot. */
 .pc-rows li::before {
   content: '';
-  width: 0.45rem;
-  height: 0.62rem;
-  margin-top: 0.38rem;
-  background: var(--gold);
-}
-
-.price-main .pc-rows li::before {
-  background: var(--gold-2);
+  width: 0.7rem;
+  height: 1.5px;
+  margin-top: 0.66rem;
+  background: currentColor;
+  opacity: 0.4;
 }
 
 .pc-actions {
@@ -2723,7 +2759,7 @@ button:hover > .roll > span {
 }
 
 .footer-col a:hover {
-  color: var(--gold);
+  color: var(--grey);
 }
 
 .footer-word {
