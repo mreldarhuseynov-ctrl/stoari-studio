@@ -16,3 +16,6 @@ dist-hostinger
 # Полные фильмы весят сотни мегабайт — в git не держим, решим с хостингом отдельно.
 public/films/
 public/api/vendor/
+
+# Медиа главной — монтаж, луп About, чистые обложки карточек (scripts/make-montage.py из папки «STOARI — лучшие видео»): собирается заново, в git не держим.
+public/v2/

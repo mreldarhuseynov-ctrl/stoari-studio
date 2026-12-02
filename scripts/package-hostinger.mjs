@@ -23,11 +23,14 @@ await access('dist/api/mail-transport.php')
 await access('dist/api/vendor/autoload.php')
 await access('dist/api/.htaccess')
 await access('dist/.htaccess')
-for (const variant of ['', '-landscape', '-portrait']) {
-  await access(`dist/hero/hero-15s-stable${variant}.mp4`)
-}
-for (const variant of ['', '-portrait']) {
-  await access(`dist/hero/hero-poster-stable${variant}.jpg`)
+// The home page media is rebuilt locally (python3 scripts/make-montage.py) and
+// kept out of git, so a machine without it would ship an empty hero.
+for (const file of [
+  'hero-montage.mp4', 'hero-montage-landscape.mp4', 'hero-montage-portrait.mp4',
+  'hero-montage-poster.jpg', 'hero-montage-poster-portrait.jpg', 'about-loop.mp4',
+  'agent-cover.webp', 'agent-room.webp', 'alfa-interiors-loop.mp4',
+]) {
+  await access(`dist/v2/${file}`)
 }
 await mkdir('dist-hostinger', { recursive: true })
 const archive = resolve('dist-hostinger/stoari-hostinger.zip')

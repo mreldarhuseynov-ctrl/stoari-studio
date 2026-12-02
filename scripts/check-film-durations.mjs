@@ -5,7 +5,7 @@ import { join } from 'node:path'
 const source = await readFile('src/films.ts', 'utf8')
 const films = [...source.matchAll(/\{ id: '([^']+)'[^\n]+duration: ([\d.]+)/g)]
 const directory = process.argv[2] || 'dist/films'
-if (films.length !== 15) throw new Error('Expected the complete 15-film catalogue')
+if (films.length < 18) throw new Error(`Expected the complete catalogue, found ${films.length} films`)
 const failures = []
 for (const [, id, expected] of films) {
   const actual = Number(execFileSync('ffprobe', [
@@ -19,4 +19,4 @@ for (const [, id, expected] of films) {
 if (failures.length) {
   console.error(`Full film verification failed:\n${failures.join('\n')}`)
   process.exitCode = 1
-} else console.log('PASS: all 15 films retain their complete catalogue durations.')
+} else console.log(`PASS: all ${films.length} films retain their complete catalogue durations.`)

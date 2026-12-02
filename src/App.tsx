@@ -361,7 +361,7 @@ function Films({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState<number | null>(null)
   const [durations, setDurations] = useState<Record<string, number>>({})
   const list = FILMS.filter((x) => kind === 'all' || x.kind === kind)
-  const kinds = (['villas', 'fpv', 'agents', 'build', 'ai'] as Kind[]).filter((k) =>
+  const kinds = (['villas', 'fpv', 'cars', 'agents', 'build', 'ai'] as Kind[]).filter((k) =>
     FILMS.some((x) => x.kind === k),
   )
 

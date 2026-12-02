@@ -2,13 +2,15 @@ import type { Lang } from './content'
 
 /**
  * Film catalogue. Cards and the player share the same web export, without a
- * playback time limit. All 15 full web exports were verified on 6 October 2026.
+ * playback time limit. The first 15 full web exports were verified on 6 October
+ * 2026; Villa Nora, Puente Romano and Ryan Mille were added on 2 December 2026
+ * (scripts/export-films.py: same three files, logo title and end cards trimmed).
  * Badges read the actual media duration; the expected catalogue durations
  * below also let packaging reject accidentally restored excerpts.
  * See docs/film-exports.md for the authenticated release download.
  */
 
-export type Kind = 'villas' | 'fpv' | 'agents' | 'build' | 'ai'
+export type Kind = 'villas' | 'fpv' | 'cars' | 'agents' | 'build' | 'ai'
 
 export type Film = {
   id: string
@@ -24,13 +26,16 @@ export type Film = {
 
 export const FILMS: Film[] = [
   { id: 'villa-alfa-tour', kind: 'villas', vertical: false, duration: 180, title: 'Villa Alfa' },
+  { id: 'villa-nora', kind: 'villas', vertical: false, duration: 51.7, title: 'Villa Nora' },
   { id: 'cin-lento', kind: 'villas', vertical: true, duration: 58, title: 'Cin Lento' },
   { id: 'villa-alfa-agent', kind: 'villas', vertical: true, duration: 49, title: 'Villa Alfa' },
   { id: 'villa-hd', kind: 'villas', vertical: false, duration: 54, title: 'Villa' },
+  { id: 'puente-romano', kind: 'villas', vertical: false, duration: 27.1, title: 'Puente Romano' },
   { id: 'villa-alfa-detail', kind: 'villas', vertical: true, duration: 38, title: 'Villa Alfa' },
   { id: 'villa-alfa-short', kind: 'villas', vertical: true, duration: 29, title: 'Villa Alfa' },
   { id: 'fpv-villa', kind: 'fpv', vertical: false, duration: 77, title: 'FPV Villa' },
   { id: 'ultimo-llamada', kind: 'fpv', vertical: true, duration: 56, title: 'Última llamada' },
+  { id: 'roadster', kind: 'cars', vertical: false, duration: 40.6, title: 'Roadster' },
   { id: 'ignazio', kind: 'agents', vertical: true, duration: 20, title: 'Ignazio' },
   { id: 'madronal', kind: 'build', vertical: true, duration: 44, title: 'Madronal' },
   { id: 'project-3', kind: 'build', vertical: false, duration: 47, title: 'Project 3.0' },
@@ -72,12 +77,16 @@ export const FILMS_COPY: Record<Lang, FilmsCopy> = {
     kinds: {
       villas: 'Villas',
       fpv: 'FPV',
+      cars: 'Cars',
       agents: 'Agents',
       build: 'Before it is built',
       ai: 'Concept films',
     },
     lines: {
       'villa-alfa-tour': 'The property tour',
+      'villa-nora': 'From the mountains to the sea',
+      'puente-romano': 'An apartment for an open house',
+      roadster: 'A car in motion',
       'cin-lento': 'Slow cinema',
       'villa-alfa-agent': 'With the agent',
       'villa-hd': 'Interiors',
@@ -106,12 +115,16 @@ export const FILMS_COPY: Record<Lang, FilmsCopy> = {
     kinds: {
       villas: 'Villas',
       fpv: 'FPV',
+      cars: 'Coches',
       agents: 'Agentes',
       build: 'Antes de construir',
       ai: 'Conceptos visuales',
     },
     lines: {
       'villa-alfa-tour': 'El recorrido del inmueble',
+      'villa-nora': 'De la montaña al mar',
+      'puente-romano': 'Un apartamento para un open house',
+      roadster: 'Un coche en movimiento',
       'cin-lento': 'Cine lento',
       'villa-alfa-agent': 'Con el agente',
       'villa-hd': 'Interiores',
@@ -140,12 +153,16 @@ export const FILMS_COPY: Record<Lang, FilmsCopy> = {
     kinds: {
       villas: 'Виллы',
       fpv: 'FPV',
+      cars: 'Машины',
       agents: 'Агенты',
       build: 'До стройки',
       ai: 'Концептуальные фильмы',
     },
     lines: {
       'villa-alfa-tour': 'Тур по объекту',
+      'villa-nora': 'От гор до моря',
+      'puente-romano': 'Апартаменты к дню открытых дверей',
+      roadster: 'Машина в движении',
       'cin-lento': 'Медленное кино',
       'villa-alfa-agent': 'С агентом',
       'villa-hd': 'Интерьеры',
