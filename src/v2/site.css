@@ -237,12 +237,18 @@ ol {
   letter-spacing: -0.01em;
 }
 
-/* Lines that rise out of a mask. */
+/*
+ * Lines that rise out of a mask. The headings are set solid (line-height
+ * 0.84 to 0.9), so the mask reaches past the line box: 0.22em below for
+ * descenders (g, j, p, у) and 0.1em above for accents. The negative margins
+ * keep the layout as if the padding were not there. The rise in motion.ts
+ * starts low enough (yPercent 140) that nothing peeks out of the bigger mask.
+ */
 .line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.06em;
-  margin-bottom: -0.06em;
+  padding: 0.1em 0 0.22em;
+  margin: -0.1em 0 -0.22em;
 }
 
 .line > span {

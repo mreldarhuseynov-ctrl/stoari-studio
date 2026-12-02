@@ -100,7 +100,7 @@ function intro(root: HTMLElement, reduce: boolean, lenis: Lenis | null) {
   const count = { v: 0 }
   gsap
     .timeline({ onComplete: () => lenis?.start() })
-    .set(lines, { yPercent: 108 })
+    .set(lines, { yPercent: 140 })
     .set(rest, { y: 28, opacity: 0 })
     .set(media, { clipPath: 'inset(16% 12% 0% 12% round 24px)' })
     .to(count, {
@@ -132,7 +132,7 @@ function reveals(root: HTMLElement): Cleanup {
   })
   gsap.utils.toArray<HTMLElement>('[data-lines]', root).forEach((el) => {
     gsap.from(el.querySelectorAll('.line > span'), {
-      yPercent: 108,
+      yPercent: 140,
       duration: 1.25,
       ease: 'expo.out',
       stagger: 0.08,
