@@ -11,8 +11,9 @@ inside index.html (fonts as data: URIs). Videos and pictures stay as files
 next to it and load by relative path, which is why the build uses --base=./.
 
 The preview needs index.html plus the v2, team, works, services and films
-folders (films without _meta.json). It does not need api, hero, assets or the
-legal pages. The contact form cannot send from the preview.
+folders (films without _meta.json) and logo/word-280.png (the header and
+footer wordmark). It does not need api, hero, assets or the legal pages. The
+contact form cannot send from the preview.
 """
 import base64
 import re
