@@ -11,8 +11,8 @@ import type { Lang } from '../content'
  *
  * Same rule as the rest of the site: every claim must be answerable with
  * "yes, here is the file". No client logos, no invented testimonials, no
- * statistics we cannot show. No "AI" badge on any picture or film (Eldar,
- * 3 Dec 2026); the footer says in one line that some footage is made with AI.
+ * statistics we cannot show. No "AI" label anywhere on the site, footer
+ * included (Eldar, 3 Dec 2026).
  */
 
 export type IconName =
@@ -97,7 +97,7 @@ export type V2Copy = {
     call: string
     email: string
   }
-  footer: { pages: string; follow: string; write: string; top: string; ai: string }
+  footer: { pages: string; follow: string; write: string; top: string }
 }
 
 export const V2: Record<Lang, V2Copy> = {
@@ -206,7 +206,6 @@ export const V2: Record<Lang, V2Copy> = {
       follow: 'Follow',
       write: 'Write to us',
       top: 'Back to top',
-      ai: 'Some of the footage on this site is made with AI.',
     },
   },
 
@@ -319,7 +318,6 @@ export const V2: Record<Lang, V2Copy> = {
       follow: 'Síguenos',
       write: 'Escríbenos',
       top: 'Volver arriba',
-      ai: 'Parte de las imágenes de esta web está creada con IA.',
     },
   },
 
@@ -432,7 +430,6 @@ export const V2: Record<Lang, V2Copy> = {
       follow: 'Мы в соцсетях',
       write: 'Написать нам',
       top: 'Наверх',
-      ai: 'Часть кадров на сайте создана с помощью ИИ.',
     },
   },
 }

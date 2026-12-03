@@ -1012,7 +1012,6 @@ export default function Site() {
             <div className="footer-intro">
               <Mark className="footer-mark" />
               <p className="h-md">{v.descriptor}</p>
-              <p className="muted">{v.footer.ai}</p>
             </div>
             <div className="footer-col">
               <p className="mono">{v.footer.pages}</p>
