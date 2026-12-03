@@ -26,7 +26,8 @@ type Cleanup = (() => void) | void
 const viewportWidth = () => document.documentElement.clientWidth
 const viewportHeight = () => window.innerHeight
 
-export function initMotion(root: HTMLElement): Motion {
+/** onHeroShown runs when the curtain lifts off the hero film (at once without the preloader). */
+export function initMotion(root: HTMLElement, onHeroShown?: () => void): Motion {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
   let lenis: Lenis | null = null
   const tick = (time: number) => lenis?.raf(time * 1000)
@@ -39,7 +40,7 @@ export function initMotion(root: HTMLElement): Motion {
   }
 
   const ctx = gsap.context(() => {
-    intro(root, reduce, lenis)
+    intro(root, reduce, lenis, onHeroShown)
     const mm = gsap.matchMedia()
     mm.add(
       {
@@ -85,7 +86,7 @@ export function initMotion(root: HTMLElement): Motion {
 }
 
 /** Counter to 100, the curtain lifts, the title rises, the film opens up. */
-function intro(root: HTMLElement, reduce: boolean, lenis: Lenis | null) {
+function intro(root: HTMLElement, reduce: boolean, lenis: Lenis | null, onShown?: () => void) {
   const pre = root.querySelector<HTMLElement>('.preloader')
   const num = pre?.querySelector<HTMLElement>('.pre-num')
   const bar = pre?.querySelector<HTMLElement>('.pre-bar i')
@@ -94,6 +95,7 @@ function intro(root: HTMLElement, reduce: boolean, lenis: Lenis | null) {
   const media = root.querySelector<HTMLElement>('.hero-media')
   if (!pre || !num || !bar || reduce) {
     if (pre) gsap.set(pre, { display: 'none' })
+    onShown?.()
     return
   }
   lenis?.stop()
@@ -116,6 +118,7 @@ function intro(root: HTMLElement, reduce: boolean, lenis: Lenis | null) {
     .to(lines, { yPercent: 0, duration: 1.25, ease: 'expo.out', stagger: 0.09 }, '-=0.42')
     .to(rest, { y: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: 0.06 }, '<0.15')
     .to(media, { clipPath: 'inset(0% 0% 0% 0% round 24px)', duration: 1.5, ease: 'expo.out' }, '<')
+    .call(() => onShown?.(), undefined, '<')
     .set(pre, { display: 'none' })
     .set(media, { clearProps: 'clipPath' })
 }
@@ -141,13 +144,17 @@ function reveals(root: HTMLElement): Cleanup {
   })
 }
 
-/** The hero film sinks a little and grows as the page moves over it. */
+/**
+ * The hero film sinks a little and grows as the page moves over it. The tween
+ * moves the wrapper, which outlives the clip-to-loop hand-over and the swap of
+ * cuts when a phone is turned.
+ */
 function heroDrift(root: HTMLElement): Cleanup {
   const media = root.querySelector('.hero-media')
-  const film = media?.querySelector('video')
-  if (!media || !film) return
+  const films = media?.querySelector('.hero-films')
+  if (!media || !films) return
   gsap.fromTo(
-    film,
+    films,
     { yPercent: 0, scale: 1.02 },
     {
       yPercent: 9,

@@ -37,9 +37,16 @@ const heroKind = () =>
     matchMedia('(orientation: portrait)').matches,
     matchMedia('(pointer: coarse)').matches,
   )
-const heroClip = (variant: HeroVariant) => asset(`v2/hero-montage${variant}.mp4`)
-const heroPoster = (variant: HeroVariant) =>
-  asset(`v2/hero-montage-poster${variant === '-portrait' ? '-portrait' : ''}.jpg`)
+/**
+ * The hero is a generated shot, so it carries the AI mark: La Concha with the
+ * STOARI wordmark behind the ridge, a jet and two yachts crossing. The clip
+ * plays once from the moment the curtain lifts, then the calm-sea loop of the
+ * same view takes over. The clip's last frame is the loop's last frame, so the
+ * hand-over has no jump. The vertical cut has its own crop and a larger word.
+ */
+const heroClip = (variant: HeroVariant) => asset(`v2/hero-concha${variant}.mp4`)
+const heroLoop = (variant: HeroVariant) => asset(`v2/hero-concha-loop${variant}.mp4`)
+const heroPoster = (variant: HeroVariant) => asset(`v2/hero-concha-poster${variant}.jpg`)
 const REEL = { src: asset('v2/hero-montage.mp4'), poster: asset('v2/hero-montage-poster.jpg') }
 
 /** Generated work is always marked. */
@@ -152,12 +159,17 @@ export default function Site() {
   const [heroVariant, setHeroVariant] = useState(heroKind)
   const [phone, setPhone] = useState(() => matchMedia(PHONE).matches)
   const [heroPaused, setHeroPaused] = useState(false)
+  const [heroShown, setHeroShown] = useState(false)
+  const [heroLooping, setHeroLooping] = useState(false)
+  const [heroLoopLive, setHeroLoopLive] = useState(false)
   const [filmKind, setFilmKind] = useState<Kind | 'all'>('all')
   const [allFilms, setAllFilms] = useState(false)
   const [faqOpen, setFaqOpen] = useState<number | null>(0)
   const root = useRef<HTMLDivElement>(null)
   const title = useRef<HTMLHeadingElement>(null)
   const heroVideo = useRef<HTMLVideoElement>(null)
+  const heroLoopVideo = useRef<HTMLVideoElement>(null)
+  const heroMedia = useRef<HTMLDivElement>(null)
   const motion = useRef<Motion | null>(null)
 
   const v = V2[lang]
@@ -180,7 +192,7 @@ export default function Site() {
 
   useLayoutEffect(() => {
     if (!root.current) return
-    const m = initMotion(root.current)
+    const m = initMotion(root.current, () => setHeroShown(true))
     motion.current = m
     return () => {
       m.destroy()
@@ -253,6 +265,22 @@ export default function Site() {
     return () => observer.disconnect()
   }, [heroVariant])
 
+  // The hero clip starts when the curtain lifts and plays once, then the loop
+  // takes over. Whichever is on plays only on screen and not when paused;
+  // reduced motion keeps the poster.
+  useEffect(() => {
+    const media = heroMedia.current
+    const film = heroLooping ? heroLoopVideo.current : heroVideo.current
+    if (!media || !film) return
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && heroShown && !heroPaused && !still) film.play().catch(() => undefined)
+      else film.pause()
+    })
+    observer.observe(media)
+    return () => observer.disconnect()
+  }, [heroVariant, heroShown, heroLooping, heroPaused])
+
   const dialogOpen = menu || project !== null || player !== null
   useEffect(() => {
     if (!dialogOpen) return
@@ -292,19 +320,7 @@ export default function Site() {
     motion.current?.scrollTo('#contact')
   }
 
-  const toggleHero = () => {
-    const film = heroVideo.current
-    if (!film) return
-    if (film.paused) {
-      film.dataset.paused = 'false'
-      film.play().catch(() => undefined)
-      setHeroPaused(false)
-    } else {
-      film.dataset.paused = 'true'
-      film.pause()
-      setHeroPaused(true)
-    }
-  }
+  const toggleHero = () => setHeroPaused((paused) => !paused)
 
   const links = [
     { href: '#work', label: v.nav.work },
@@ -454,29 +470,48 @@ export default function Site() {
               ))}
             </ul>
           </div>
-          <div className="hero-media">
-            <video
-              key={heroVariant}
-              ref={heroVideo}
-              data-autoplay
-              muted
-              loop
-              playsInline
-              autoPlay
-              preload="auto"
-              poster={heroPoster(heroVariant)}
-              aria-hidden="true"
-            >
-              <source src={heroClip(heroVariant)} type="video/mp4" />
-            </video>
+          <div className="hero-media" ref={heroMedia}>
+            <div className="hero-films">
+              <video
+                key={`loop${heroVariant}`}
+                ref={heroLoopVideo}
+                muted
+                loop
+                playsInline
+                preload="auto"
+                aria-hidden="true"
+                onPlaying={() => setHeroLoopLive(true)}
+              >
+                <source src={heroLoop(heroVariant)} type="video/mp4" />
+              </video>
+              <video
+                key={`clip${heroVariant}`}
+                ref={heroVideo}
+                className="hero-clip"
+                data-done={heroLoopLive || undefined}
+                muted
+                playsInline
+                preload="auto"
+                poster={heroPoster(heroVariant)}
+                aria-hidden="true"
+                onEnded={() => setHeroLooping(true)}
+              >
+                <source src={heroClip(heroVariant)} type="video/mp4" />
+              </video>
+            </div>
             <div className="hero-media-foot">
               <span className="scroll-cue mono">
                 <i />
                 {v.hero.scroll}
               </span>
-              <button type="button" className="chip" onClick={toggleHero}>
-                {heroPaused ? legal.play : legal.pause}
-              </button>
+              <div className="hero-media-tools">
+                <span className="ai-badge" title={v.footer.ai}>
+                  AI
+                </span>
+                <button type="button" className="chip" onClick={toggleHero}>
+                  {heroPaused ? legal.play : legal.pause}
+                </button>
+              </div>
             </div>
           </div>
         </section>

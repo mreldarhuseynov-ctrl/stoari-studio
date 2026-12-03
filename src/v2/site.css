@@ -774,6 +774,11 @@ button:hover > .roll > span {
   isolation: isolate;
 }
 
+.hero-films {
+  position: absolute;
+  inset: 0;
+}
+
 .hero-media video,
 .hero-media img {
   position: absolute;
@@ -781,6 +786,11 @@ button:hover > .roll > span {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* The clip gives way once the loop underneath is playing: no black frame between them. */
+.hero-clip[data-done] {
+  visibility: hidden;
 }
 
 .hero-media::after {
@@ -803,6 +813,12 @@ button:hover > .roll > span {
   justify-content: space-between;
   gap: 1rem;
   color: #fff;
+}
+
+.hero-media-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .scroll-cue {

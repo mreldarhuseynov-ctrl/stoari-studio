@@ -24,14 +24,17 @@ await access('dist/api/vendor/autoload.php')
 await access('dist/api/.htaccess')
 await access('dist/.htaccess')
 // The home page media is rebuilt locally (python3 scripts/make-montage.py and
-// scripts/upscale-cards.py) and kept out of git, so a machine without it
-// would ship an empty hero and blank work cards.
+// scripts/upscale-cards.py; the hero-concha files come from the generated
+// La Concha master) and kept out of git, so a machine without it would ship
+// an empty hero and blank work cards.
 const cards = ['02', '03', '04', '05'].flatMap((n) =>
   ['wide', 'tall'].flatMap((shape) => [`card-${n}-${shape}.mp4`, `card-${n}-${shape}.webp`]),
 )
 for (const file of [
-  'hero-montage.mp4', 'hero-montage-landscape.mp4', 'hero-montage-portrait.mp4',
-  'hero-montage-poster.jpg', 'hero-montage-poster-portrait.jpg', 'about-loop.mp4', 'about-poster.jpg',
+  'hero-concha.mp4', 'hero-concha-landscape.mp4', 'hero-concha-portrait.mp4',
+  'hero-concha-loop.mp4', 'hero-concha-loop-landscape.mp4', 'hero-concha-loop-portrait.mp4',
+  'hero-concha-poster.jpg', 'hero-concha-poster-landscape.jpg', 'hero-concha-poster-portrait.jpg',
+  'hero-montage.mp4', 'hero-montage-landscape.mp4', 'hero-montage-poster.jpg', 'about-loop.mp4', 'about-poster.jpg',
   'svc-social.webp', ...cards,
 ]) {
   await access(`dist/v2/${file}`)
