@@ -11,7 +11,8 @@ import type { Lang } from '../content'
  *
  * Same rule as the rest of the site: every claim must be answerable with
  * "yes, here is the file". No client logos, no invented testimonials, no
- * statistics we cannot show. AI footage is always marked "AI".
+ * statistics we cannot show. No "AI" badge on any picture or film (Eldar,
+ * 3 Dec 2026); the footer says in one line that some footage is made with AI.
  */
 
 export type IconName =
@@ -128,7 +129,7 @@ export const V2: Record<Lang, V2Copy> = {
         { t: 'Drone', d: 'Over the sea', icon: 'drone' },
         { t: 'FPV', d: 'Through windows, one take', icon: 'fpv' },
         { t: 'Agents', d: 'Films with the agent', icon: 'agent' },
-        { t: 'New builds', d: 'Before it’s built · AI', icon: 'crane' },
+        { t: 'New builds', d: 'Before it’s built', icon: 'crane' },
         { t: 'Photography', d: 'Villas and apartments', icon: 'camera' },
         { t: 'Social', d: 'Reels every month', icon: 'reel' },
         { t: 'Cars', d: 'Speed and detail', icon: 'car' },
@@ -161,7 +162,7 @@ export const V2: Record<Lang, V2Copy> = {
       paras: [
         'A listing video shows the house. We film the reason to buy it.',
         'We shoot villas, apartments and new developments across the Costa del Sol: on camera, from the air and in one FPV flight through the house.',
-        'What is not built yet, we show with AI, made from your plans. It is always labelled AI and never passed off as real footage.',
+        'What is not built yet, we show with AI, made from your plans.',
         'You talk to the people who film: one small crew from the first message to the last post.',
       ],
       quote: '“If a shot looks impossible, that is the one we want to film”',
@@ -175,7 +176,7 @@ export const V2: Record<Lang, V2Copy> = {
         '01': ['Reels', 'Campaigns', 'Stories', 'Publishing', 'Copywriting'],
         '02': ['Villas', 'Apartments', 'Interiors', 'Five working days'],
         '03': ['Aerials', 'One-take FPV', 'Over the sea', '30–60 seconds'],
-        '04': ['From your plans', 'Plot to house', 'Stills and film', 'Labelled AI'],
+        '04': ['From your plans', 'Plot to house', 'Stills and film'],
         '05': ['Properties', 'Leads', 'WhatsApp bot', 'AI calls'],
       },
       button: 'Get in touch',
@@ -205,7 +206,7 @@ export const V2: Record<Lang, V2Copy> = {
       follow: 'Follow',
       write: 'Write to us',
       top: 'Back to top',
-      ai: 'Footage marked AI is generated digitally. Everything else is filmed for real.',
+      ai: 'Some of the footage on this site is made with AI.',
     },
   },
 
@@ -237,7 +238,7 @@ export const V2: Record<Lang, V2Copy> = {
         { t: 'Dron', d: 'Sobre el mar', icon: 'drone' },
         { t: 'FPV', d: 'Entre ventanas, en una toma', icon: 'fpv' },
         { t: 'Agentes', d: 'Vídeos con el agente', icon: 'agent' },
-        { t: 'Obra nueva', d: 'Antes de construirse · AI', icon: 'crane' },
+        { t: 'Obra nueva', d: 'Antes de construirse', icon: 'crane' },
         { t: 'Fotografía', d: 'Villas y apartamentos', icon: 'camera' },
         { t: 'Redes', d: 'Reels cada mes', icon: 'reel' },
         { t: 'Coches', d: 'Velocidad y detalle', icon: 'car' },
@@ -270,7 +271,7 @@ export const V2: Record<Lang, V2Copy> = {
       paras: [
         'Un vídeo de anuncio enseña la casa. Nosotros filmamos la razón para comprarla.',
         'Grabamos villas, apartamentos y obra nueva en toda la Costa del Sol: con cámara, desde el aire y en un solo vuelo FPV por la casa.',
-        'Lo que aún no está construido lo mostramos con IA, a partir de tus planos. Siempre lleva la etiqueta AI y nunca se presenta como grabación real.',
+        'Lo que aún no está construido lo mostramos con IA, a partir de tus planos.',
         'Hablas con quienes graban: un equipo pequeño del primer mensaje a la última publicación.',
       ],
       quote: '“Si una toma parece imposible, es la que queremos filmar”',
@@ -284,7 +285,7 @@ export const V2: Record<Lang, V2Copy> = {
         '01': ['Reels', 'Campañas', 'Stories', 'Publicación', 'Textos'],
         '02': ['Villas', 'Apartamentos', 'Interiores', 'Cinco días laborables'],
         '03': ['Aéreas', 'FPV en una toma', 'Sobre el mar', '30–60 segundos'],
-        '04': ['A partir de planos', 'De la parcela a la casa', 'Imágenes y vídeo', 'Etiqueta AI'],
+        '04': ['A partir de planos', 'De la parcela a la casa', 'Imágenes y vídeo'],
         '05': ['Inmuebles', 'Leads', 'Bot de WhatsApp', 'Llamadas con IA'],
       },
       button: 'Escríbenos',
@@ -318,7 +319,7 @@ export const V2: Record<Lang, V2Copy> = {
       follow: 'Síguenos',
       write: 'Escríbenos',
       top: 'Volver arriba',
-      ai: 'Las imágenes marcadas AI están generadas digitalmente. Todo lo demás está grabado de verdad.',
+      ai: 'Parte de las imágenes de esta web está creada con IA.',
     },
   },
 
@@ -350,7 +351,7 @@ export const V2: Record<Lang, V2Copy> = {
         { t: 'Дрон', d: 'Над морем', icon: 'drone' },
         { t: 'FPV', d: 'Сквозь окна, одним дублем', icon: 'fpv' },
         { t: 'Агенты', d: 'Фильмы с агентом', icon: 'agent' },
-        { t: 'Новостройки', d: 'До того, как построено · AI', icon: 'crane' },
+        { t: 'Новостройки', d: 'До того, как построено', icon: 'crane' },
         { t: 'Фото', d: 'Виллы и апартаменты', icon: 'camera' },
         { t: 'Соцсети', d: 'Рилсы каждый месяц', icon: 'reel' },
         { t: 'Машины', d: 'Скорость и детали', icon: 'car' },
@@ -383,7 +384,7 @@ export const V2: Record<Lang, V2Copy> = {
       paras: [
         'Видео для объявления показывает дом. Мы снимаем причину его купить.',
         'Снимаем виллы, апартаменты и новостройки по всему Коста-дель-Соль: на камеру, с воздуха и одним FPV-пролётом через дом.',
-        'То, что ещё не построено, показываем с помощью ИИ по вашим чертежам. Такие кадры всегда помечены AI, и мы никогда не выдаём их за съёмку.',
+        'То, что ещё не построено, показываем с помощью ИИ по вашим чертежам.',
         'Вы говорите с теми, кто снимает: одна небольшая команда от первого сообщения до последнего поста.',
       ],
       quote: '«Если кадр кажется невозможным\u00a0— именно его мы и хотим снять»',
@@ -397,7 +398,7 @@ export const V2: Record<Lang, V2Copy> = {
         '01': ['Рилсы', 'Кампании', 'Сторис', 'Публикация', 'Тексты'],
         '02': ['Виллы', 'Апартаменты', 'Интерьеры', 'Пять рабочих дней'],
         '03': ['Аэросъёмка', 'FPV одним дублем', 'Над морем', '30–60 секунд'],
-        '04': ['По вашим чертежам', 'От участка до дома', 'Кадры и видео', 'Метка AI'],
+        '04': ['По вашим чертежам', 'От участка до дома', 'Кадры и видео'],
         '05': ['Объекты', 'Лиды', 'WhatsApp-бот', 'ИИ-звонки'],
       },
       button: 'Написать нам',
@@ -431,7 +432,7 @@ export const V2: Record<Lang, V2Copy> = {
       follow: 'Мы в соцсетях',
       write: 'Написать нам',
       top: 'Наверх',
-      ai: 'Кадры с меткой AI созданы цифровым способом. Всё остальное снято по-настоящему.',
+      ai: 'Часть кадров на сайте создана с помощью ИИ.',
     },
   },
 }

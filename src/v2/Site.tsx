@@ -50,7 +50,6 @@ const heroPoster = (variant: HeroVariant) => asset(`v2/hero-concha-poster${varia
 const REEL = { src: asset('v2/hero-montage.mp4'), poster: asset('v2/hero-montage-poster.jpg') }
 
 /** Generated work is always marked. */
-const AI_WORK = new Set(['05'])
 const isAiFilm = (film: Film) => film.kind === 'ai' || film.kind === 'build'
 type WorkMedia = (typeof WORK_MEDIA)[number]
 /**
@@ -95,7 +94,7 @@ const KINDS = (['villas', 'fpv', 'cars', 'agents', 'build', 'ai'] as Kind[]).fil
 const TEAM = [
   { name: 'Eldar', img: 'team/eldar.webp', ai: false },
   { name: 'Robert', img: 'team/robert.webp', ai: false },
-  { name: 'Artur · FPV', img: 'team/artur.webp', ai: true },
+  { name: 'Artur · FPV', img: 'team/artur.webp' },
 ]
 const INSTAGRAM = 'https://www.instagram.com/stoaristudio/'
 const waLink = (text: string) => `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(text)}`
@@ -505,9 +504,6 @@ export default function Site() {
                 {v.hero.scroll}
               </span>
               <div className="hero-media-tools">
-                <span className="ai-badge" title={v.footer.ai}>
-                  AI
-                </span>
                 <button type="button" className="chip" onClick={toggleHero}>
                   {heroPaused ? legal.play : legal.pause}
                 </button>
@@ -587,7 +583,6 @@ export default function Site() {
                       <span className="work-tags">
                         <span className="chip">
                           {String(i + 1).padStart(2, '0')}
-                          {AI_WORK.has(m.n) && ' · AI'}
                         </span>
                         <span className="chip">{item.s}</span>
                       </span>
@@ -629,7 +624,6 @@ export default function Site() {
                     <span className="orbit-av" key={member.name} style={{ '--a': `${i * 120}deg` } as CSSProperties}>
                       <span>
                         <img src={asset(member.img)} alt="" />
-                        {member.ai && <em className="orbit-ai">AI</em>}
                       </span>
                     </span>
                   ))}
@@ -940,7 +934,6 @@ export default function Site() {
                     <img src={filmPoster(film.id)} alt="" loading="lazy" />
                     <span className="work-tags">
                       <span className="chip">{film.vertical ? '9:16' : '16:9'}</span>
-                      {isAiFilm(film) && <span className="ai-badge">AI</span>}
                     </span>
                     <span className="film-play" aria-hidden="true">
                       <Play />
@@ -1179,7 +1172,7 @@ function ProjectDialog({
             <h3 className="h-xl">{item.t}</h3>
           </div>
           <p className="text-lg">
-            {item.d} {AI_WORK.has(m.n) && <span className="ai-badge">AI</span>}
+            {item.d}
           </p>
         </div>
         <div className="project-frames" style={{ '--n': frames.length } as CSSProperties}>
@@ -1248,7 +1241,6 @@ function Player({
         <div className="player-cap">
           <span className="mono">
             {film ? fc.kinds[film.kind] : 'STOARI'}
-            {film && isAiFilm(film) && ' · AI'}
           </span>
           <strong>{film ? film.title : v.reel.right}</strong>
           {film && <span className="muted">{fc.lines[film.id]}</span>}
