@@ -72,7 +72,7 @@ export const FILMS_COPY: Record<Lang, FilmsCopy> = {
   en: {
     eyebrow: '03 — FILMS',
     title: ['The films', ''],
-    lede: 'Property tours, FPV flights and films with agents. Open a video for sound and playback controls. Concept films are generated digitally with AI.',
+    lede: 'Property tours, FPV flights and films with agents. Open a video for sound and playback controls.',
     all: 'All',
     kinds: {
       villas: 'Villas',
@@ -110,7 +110,7 @@ export const FILMS_COPY: Record<Lang, FilmsCopy> = {
   es: {
     eyebrow: '03 — PELÍCULAS',
     title: ['Los vídeos', ''],
-    lede: 'Recorridos de inmuebles, vuelos FPV y vídeos con agentes. Abre un vídeo para activar el sonido y los controles. Los conceptos visuales se generan digitalmente con IA.',
+    lede: 'Recorridos de inmuebles, vuelos FPV y vídeos con agentes. Abre un vídeo para activar el sonido y los controles.',
     all: 'Todo',
     kinds: {
       villas: 'Villas',
@@ -148,7 +148,7 @@ export const FILMS_COPY: Record<Lang, FilmsCopy> = {
   ru: {
     eyebrow: '03 — ФИЛЬМЫ',
     title: ['Фильмы', ''],
-    lede: 'Туры по объектам, FPV-пролёты и видео с агентами. Откройте видео, чтобы включить звук и управление воспроизведением. Концептуальные фильмы созданы с помощью ИИ.',
+    lede: 'Туры по объектам, FPV-пролёты и видео с агентами. Откройте видео, чтобы включить звук и управление воспроизведением.',
     all: 'Все',
     kinds: {
       villas: 'Виллы',

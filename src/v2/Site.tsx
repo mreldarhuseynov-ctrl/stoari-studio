@@ -38,7 +38,8 @@ const heroKind = () =>
     matchMedia('(pointer: coarse)').matches,
   )
 /**
- * The hero is a generated shot, so it carries the AI mark: La Concha with the
+ * The hero is a generated shot (no AI mark anywhere on the site, Eldar's rule
+ * since 3 Dec 2026): La Concha with the
  * STOARI wordmark behind the ridge, a jet and two yachts crossing. The clip
  * plays once from the moment the curtain lifts, then the calm-sea loop of the
  * same view takes over. The clip's last frame is the loop's last frame, so the
@@ -49,8 +50,6 @@ const heroLoop = (variant: HeroVariant) => asset(`v2/hero-concha-loop${variant}.
 const heroPoster = (variant: HeroVariant) => asset(`v2/hero-concha-poster${variant}.jpg`)
 const REEL = { src: asset('v2/hero-montage.mp4'), poster: asset('v2/hero-montage-poster.jpg') }
 
-/** Generated work is always marked. */
-const isAiFilm = (film: Film) => film.kind === 'ai' || film.kind === 'build'
 type WorkMedia = (typeof WORK_MEDIA)[number]
 /**
  * The projects this layout shows, in order. 01 (a visualisation) and 06 (an
@@ -928,7 +927,7 @@ export default function Site() {
                   type="button"
                   className="film-card"
                   onClick={() => setPlayer({ kind: 'films', ids: visibleFilms.map((f) => f.id), index: i })}
-                  aria-label={`${film.title} — ${fc.lines[film.id]}${isAiFilm(film) ? ' (AI)' : ''}`}
+                  aria-label={`${film.title} — ${fc.lines[film.id]}`}
                 >
                   <span className="film-media">
                     <img src={filmPoster(film.id)} alt="" loading="lazy" />
