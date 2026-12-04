@@ -24,7 +24,7 @@ await access('dist/api/vendor/autoload.php')
 await access('dist/api/.htaccess')
 await access('dist/.htaccess')
 // The home page media is rebuilt locally (python3 scripts/make-montage.py and
-// scripts/upscale-cards.py; the hero-concha files come from the generated
+// scripts/sharpen-cards.py; the hero-concha files come from the generated
 // La Concha master) and kept out of git, so a machine without it would ship
 // an empty hero and blank work cards.
 const cards = ['02', '03', '04', '05'].flatMap((n) =>

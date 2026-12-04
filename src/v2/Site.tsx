@@ -58,9 +58,9 @@ type WorkMedia = (typeof WORK_MEDIA)[number]
 const SHOWN_WORK = ['02', '03', '04', '05']
 const WORK = WORK_MEDIA.map((m, index) => ({ m, index })).filter(({ m }) => SHOWN_WORK.includes(m.n))
 /**
- * Card media at full size in the card's own shape: 3:2 on wide screens and
- * 4:5 on phones, where the CSS switches. Built by scripts/make-montage.py
- * (02, 03) and scripts/upscale-cards.py (04, 05).
+ * Card media in the card's own shape: 3:2 on wide screens (2160 x 1440, sharp
+ * on a retina laptop) and 4:5 on phones (1200 x 1500), where the CSS
+ * switches. Built by scripts/sharpen-cards.py.
  */
 const PHONE = '(max-width: 767px)'
 const cardMedia = (m: WorkMedia, phone: boolean) => {

@@ -3,7 +3,7 @@
 
     python3 scripts/make-montage.py "<folder 'STOARI — лучшие видео'>" [out_dir] [--cards]
 
---cards rebuilds only the card media (seconds instead of minutes).
+--cards rebuilds only the services picture (seconds instead of minutes).
 
 Only real footage goes in: our FPV flight, the Benalmádena apartment, the
 roadster and three moments of Villa Alfa (the pool by the sofas, the glass
@@ -14,8 +14,8 @@ number plate on the roadster (it reads RYAN MILLE: legible at 4.4-4.7, 19.3,
 on the same frames every time it is rebuilt. Output goes to public/v2/ (kept
 out of git like public/films/; rebuild it with this script).
 
-Cards 04 and 05 have no originals on hand: scripts/upscale-cards.py makes
-them from the 540 px loops in public/works.
+The four work cards are made by scripts/sharpen-cards.py at retina size;
+this script only writes the services picture with --cards.
 """
 import shutil
 import subprocess
@@ -198,43 +198,7 @@ def still(src, t, vf, dest):
     png.unlink()
 
 
-# Work cards come in two shapes: 3:2 on wide screens and 4:5 on phones (the
-# CSS switches at 767 px), each cut from the full-size source so neither is
-# stretched. (source, start, seconds, x, y) per shot; one shape per row.
-CARDS = {
-    # The garage at dusk, the door opens at night on the car, dusk again.
-    # The source is upright 1080 x 1920, so the wide shape is a band across it.
-    '02': {
-        'cover': ('alfashort', 12.60),
-        'wide': (1080, 720, [('alfashort', 11.20, 2.20, 0.5, 0.5)]),
-        'tall': (1080, 1350, [('alfashort', 11.20, 2.20, 0.5, 0.45)]),
-    },
-    # Living room, principal bedroom, indoor pool: the daylight shots of the tour.
-    '03': {
-        'cover': ('alfa', 50.30),
-        'wide': (1620, 1080, [('alfa', 49.80, 1.00, 0.5, 0.5), ('alfa', 72.40, 1.00, 0.5, 0.5),
-                              ('alfa', 138.10, 1.00, 0.5, 0.5)]),
-        'tall': (864, 1080, [('alfa', 49.80, 1.00, 0.55, 0.5), ('alfa', 72.40, 1.00, 0.6, 0.5),
-                             ('alfa', 138.10, 1.00, 0.5, 0.5)]),
-    },
-}
-
-
 def cards(tmp):
-    for n, card in CARDS.items():
-        src, t = card['cover']
-        for shape in ('wide', 'tall'):
-            w, h, shots = card[shape]
-            x, y = shots[0][3], shots[0][4]
-            crop = f'scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h}:(iw-{w})*{x}:(ih-{h})*{y}'
-            still(SRC / FILES[src], t, crop, OUT / f'card-{n}-{shape}.webp')
-            parts = []
-            for i, (s, start, dur, sx, sy) in enumerate(shots):
-                dest = tmp / f'card-{n}-{shape}-{i}.mp4'
-                segment(s, start, dur, 1.0, '', w, h, dest, x=sx, y=sy, grade=False)
-                parts.append(dest)
-            master = concat(parts, tmp / f'card-{n}-{shape}-master.mp4')
-            encode(master, OUT / f'card-{n}-{shape}.mp4', w, h, 20, '5M')
     # Services, row 01 (content and social): the roadster down the cypress road.
     still(SRC / FILES['sl'], 25.60,
           'scale=1440:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1440:1080', OUT / 'svc-social.webp')

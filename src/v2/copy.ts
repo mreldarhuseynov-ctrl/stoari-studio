@@ -139,7 +139,7 @@ export const V2: Record<Lang, V2Copy> = {
     work: {
       title: ['Selected', 'Work'],
       label: 'Projects',
-      text: 'Villas, marinas and houses that are not built yet. Open a project to see the frames and what the client needed.',
+      text: 'Villas, FPV flights and houses that are not built yet. Open a project to see the frames and what the client needed.',
       year: '©26',
       hover: 'View project',
       all: 'All films',
@@ -247,7 +247,7 @@ export const V2: Record<Lang, V2Copy> = {
     work: {
       title: ['Trabajos', 'elegidos'],
       label: 'Proyectos',
-      text: 'Villas, puertos y casas que aún no existen. Abre un proyecto para ver los fotogramas y lo que necesitaba el cliente.',
+      text: 'Villas, vuelos FPV y casas que aún no existen. Abre un proyecto para ver los fotogramas y lo que necesitaba el cliente.',
       year: '©26',
       hover: 'Ver proyecto',
       all: 'Todos los vídeos',
@@ -359,7 +359,7 @@ export const V2: Record<Lang, V2Copy> = {
     work: {
       title: ['Избранные', 'работы'],
       label: 'Проекты',
-      text: 'Виллы, марины и дома, которых ещё нет. Откройте проект, чтобы увидеть кадры и задачу клиента.',
+      text: 'Виллы, FPV-полёты и дома, которых ещё нет. Откройте проект, чтобы увидеть кадры и задачу клиента.',
       year: '©26',
       hover: 'Смотреть',
       all: 'Все фильмы',

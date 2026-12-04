@@ -48,13 +48,13 @@ const heroPoster = (variant: HeroVariant) =>
  *
  * These are matched to what the row says, not picked for looks: the plot with
  * the volume drawn on it goes under Visualisation because that is the service,
- * the agent's film under the agent row, the marina flight under Drone & FPV.
+ * the agent's film under the agent row, the FPV villa flight under Drone & FPV.
  * If a row's copy changes subject, the still has to be re-checked with it.
  */
 const SERVICE_SHOT: Record<string, string> = {
   '01': WORK_MEDIA[5].img, // the agent film: the content the monthly package makes
   '02': WORK_MEDIA[2].img, // the interiors, as a photographer sees them
-  '03': WORK_MEDIA[3].img, // the marina, flown
+  '03': WORK_MEDIA[3].img, // the FPV villa, flown
   '04': WORK_MEDIA[0].img, // the bare plot, then the volume standing on it
 }
 
