@@ -17,6 +17,9 @@ import { V2 } from '../src/v2/copy.ts'
 import { OFFER } from '../src/offer.ts'
 import { FILMS, FILMS_COPY } from '../src/films.ts'
 import { META } from '../src/seo.ts'
+import { SECTORS, sectorPath } from '../src/sectors.ts'
+
+const SECTOR_ORDER = ['real-estate', 'cars', 'yachts', 'brands']
 
 const SITE = 'https://stoari.com'
 const LANGS = ['en', 'es', 'ru']
@@ -51,7 +54,10 @@ function body(lang) {
   out.push(`<p><strong>STOARI. ${esc(v.hero.label)}.</strong> ${esc(v.about.title)}.</p>`)
   for (const para of v.about.paras) out.push(`<p>${esc(para)}</p>`)
   out.push(`<h2>${esc(v.what.title)}</h2>`)
-  for (const s of v.what.sectors) out.push(`<h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>`)
+  v.what.sectors.forEach((s, i) => {
+    const page = sectorPath(SECTORS.find((x) => x.id === SECTOR_ORDER[i]), lang)
+    out.push(`<h3><a href="${page}">${esc(s.t)}</a></h3><p>${esc(s.d)}</p>`)
+  })
   out.push(`<p>${esc(v.what.items.map((i) => `${i.t}: ${i.d}`).join('. '))}.</p>`)
   out.push(`<h2>${esc(o.prices.title.filter(Boolean).join(' '))}</h2>`)
   out.push(`<h3>${esc(main.t)}: ${esc(price(main.price))}</h3><ul>${main.rows.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`)

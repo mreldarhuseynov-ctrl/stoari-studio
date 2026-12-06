@@ -1,0 +1,388 @@
+/* The sector pages (scripts/sector-pages.mjs). Same paper, ink and type as the main page, no JavaScript. */
+
+:root {
+  --paper: #f8f7f3;
+  --paper-2: #efede6;
+  --card: #ffffff;
+  --ink: #0a0a0a;
+  --grey: #67665f;
+  --line: rgba(10, 10, 10, 0.12);
+  --pad: clamp(1.25rem, 4vw, 2.5rem);
+  --r: 1.25rem;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+.s-skip {
+  position: absolute;
+  left: -999px;
+}
+
+.s-skip:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.s-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: 1rem var(--pad);
+  border-bottom: 1px solid var(--line);
+}
+
+.s-logo {
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.s-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  flex: 1;
+  font-size: 0.92rem;
+}
+
+.s-nav a,
+.s-langs a {
+  text-decoration: none;
+  color: var(--grey);
+  padding: 0.35rem 0;
+}
+
+.s-nav a[aria-current],
+.s-nav a:hover,
+.s-langs a[aria-current],
+.s-langs a:hover {
+  color: var(--ink);
+}
+
+.s-langs {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+main {
+  padding: 0 var(--pad);
+  max-width: 82rem;
+  margin: 0 auto;
+}
+
+.s-crumb {
+  padding: 1.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--grey);
+}
+
+.s-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  padding: clamp(2rem, 5vw, 4.5rem) 0;
+}
+
+.s-eyebrow {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--grey);
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font-size: clamp(2.3rem, 5.4vw, 4.8rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.s-lead {
+  margin-top: 1.5rem;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  color: #2a2a27;
+  max-width: 38rem;
+}
+
+.s-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.75rem;
+}
+
+.s-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.9rem;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.s-btn.is-ghost {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.s-btn.is-light {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.s-btn.is-ghost-light {
+  background: transparent;
+  color: var(--paper);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+
+.s-hero-media video {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--r);
+  background: var(--paper-2);
+}
+
+.s-hero-media.is-vertical video {
+  aspect-ratio: 4 / 5;
+}
+
+.s-block {
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+  border-top: 1px solid var(--line);
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+}
+
+.s-does {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.75rem;
+}
+
+.s-does li {
+  padding: 1.1rem 1.2rem;
+  background: var(--card);
+  border-radius: var(--r);
+}
+
+.s-films {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 1.25rem;
+}
+
+.s-film video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--r);
+  background: #000;
+}
+
+.s-film.is-vertical video {
+  aspect-ratio: 9 / 16;
+  max-height: 32rem;
+  margin: 0 auto;
+}
+
+.s-film figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.92rem;
+  color: var(--grey);
+}
+
+.s-film figcaption strong {
+  display: block;
+  color: var(--ink);
+}
+
+.s-steps {
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1.5rem;
+}
+
+.s-steps li {
+  counter-increment: step;
+}
+
+.s-steps li::before {
+  content: '0' counter(step);
+  display: block;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 0.8rem;
+  color: var(--grey);
+  margin-bottom: 0.5rem;
+}
+
+.s-steps strong {
+  display: block;
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+}
+
+.s-prices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+
+.s-price {
+  padding: 1.5rem;
+  border-radius: var(--r);
+  background: var(--card);
+}
+
+.s-price.is-main {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.s-price h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.s-amount {
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.s-price ul {
+  padding-left: 1.1rem;
+  font-size: 0.92rem;
+}
+
+.s-note {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--grey);
+}
+
+details {
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+details p {
+  margin-top: 0.6rem;
+  color: #2a2a27;
+  max-width: 46rem;
+}
+
+.s-others {
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.s-others a {
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.s-cta {
+  margin: 1rem 0 3rem;
+  padding: clamp(2rem, 5vw, 4rem);
+  border-radius: var(--r);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.s-cta p {
+  max-width: 36rem;
+}
+
+.s-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem var(--pad);
+  border-top: 1px solid var(--line);
+  font-size: 0.88rem;
+  color: var(--grey);
+}
+
+.s-foot a {
+  margin-right: 0.75rem;
+}
+
+@media (max-width: 860px) {
+  .s-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .s-nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s-hero-media video {
+    display: none;
+  }
+}

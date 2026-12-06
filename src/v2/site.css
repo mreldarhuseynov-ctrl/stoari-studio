@@ -983,6 +983,17 @@ button:hover > .roll > span {
   letter-spacing: -0.02em;
 }
 
+.what-sectors h3 a {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 2px;
+}
+
+.what-sectors h3 a::after {
+  content: ' \2197';
+  font-size: 0.85em;
+}
+
 .what-sectors p {
   margin-top: 0.5rem;
   color: var(--grey);

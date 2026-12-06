@@ -1,0 +1,21 @@
+# STOARI
+
+> STOARI is a media agency in Marbella, Spain, for luxury brands: brand films, AI video, photography, drone and FPV for luxury real estate, supercars, yachts and premium brands on the Costa del Sol. Spanish, English and Russian.
+
+## Main pages
+- [Español](https://stoari.com/es/): agencia de vídeo para marcas de lujo, servicios, precios, preguntas y películas
+- [English](https://stoari.com/en/): luxury brand video agency, services, prices, questions and films
+- [Русский](https://stoari.com/ru/): видеоагентство для люксовых брендов, услуги, цены, вопросы и фильмы
+
+## Sectors
+- [Vídeo inmobiliario de lujo en Marbella](https://stoari.com/es/video-inmobiliario-lujo-marbella/)
+- [Luxury real estate video in Marbella](https://stoari.com/en/luxury-real-estate-video-marbella/)
+- [Vídeo de yates en Marbella y Puerto Banús](https://stoari.com/es/video-yates-marbella/)
+- [Yacht video in Marbella and Puerto Banús](https://stoari.com/en/yacht-video-marbella/)
+- [Vídeo de coches de lujo y superdeportivos en Marbella](https://stoari.com/es/video-coches-lujo-marbella/)
+- [Supercar and luxury car video in Marbella](https://stoari.com/en/supercar-video-marbella/)
+- [Vídeo para marcas de lujo y películas con IA](https://stoari.com/es/video-marcas-lujo-ia/)
+- [Video for luxury brands and AI films](https://stoari.com/en/luxury-brand-ai-video/)
+
+## Contact
+- info@stoari.com, +34 610 826 619, WhatsApp +34 610 826 619, https://www.instagram.com/stoaristudio/

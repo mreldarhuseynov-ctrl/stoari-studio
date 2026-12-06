@@ -18,6 +18,7 @@ import { chooseHeroVariant, type HeroVariant } from '../heroMedia'
 import { V2, type V2Copy } from './copy'
 import { Arrow, Close, Mark, Play, Plus } from './icons'
 import { initMotion, type Motion } from './motion'
+import { SECTORS, sectorPath, type SectorId } from '../sectors'
 
 /**
  * The second layout: one long editorial page in the order a buyer reads it —
@@ -81,6 +82,9 @@ const serviceShot = (n: string, lang: Lang) =>
     '04': { src: asset('works/01-madronal.webp'), ai: true },
     '05': { src: asset(`services/crm-workflow-${lang}.svg`), diagram: true },
   })[n] ?? { src: asset('works/02-alfa.webp') }
+
+/** The sectors in the order copy.ts lists them under «What we film». */
+const SECTOR_ORDER: SectorId[] = ['real-estate', 'cars', 'yachts', 'brands']
 
 /** The first six films a visitor sees: real footage, every kind of shoot. */
 const FEATURED = ['la-frizione', 'villa-nora', 'de-1948-a-hoy', 'fpv-villa', 'marbella-reel', 'la-entrega']
@@ -560,9 +564,11 @@ export default function Site() {
             ))}
           </div>
           <ul className="what-sectors">
-            {v.what.sectors.map((sector) => (
+            {v.what.sectors.map((sector, i) => (
               <li key={sector.t}>
-                <h3>{sector.t}</h3>
+                <h3>
+                  <a href={sectorPath(SECTORS.find((s) => s.id === SECTOR_ORDER[i])!, lang)}>{sector.t}</a>
+                </h3>
                 <p>{sector.d}</p>
               </li>
             ))}
