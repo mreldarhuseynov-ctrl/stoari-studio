@@ -41,6 +41,10 @@ for (const file of [
 ]) {
   await access(`dist/v2/${file}`)
 }
+// A file the web server cannot read is a 403 for every visitor: on 6 Dec 2026
+// fifteen films copied with mode 600 went live that way. Refuse the bundle instead.
+const unreadable = execFileSync('find', ['dist', '-type', 'f', '!', '-perm', '-o=r'], { encoding: 'utf8' }).trim()
+if (unreadable) throw new Error(`Files the server cannot read (chmod 644 them):\n${unreadable}`)
 await mkdir('dist-hostinger', { recursive: true })
 const archive = resolve('dist-hostinger/stoari-hostinger.zip')
 await rm(archive, { force: true })
