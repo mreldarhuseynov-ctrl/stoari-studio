@@ -17,6 +17,7 @@ const LANGS = ['es', 'en', 'ru']
 const LOCALE = { en: 'en_GB', es: 'es_ES', ru: 'ru_RU' }
 const CONTACT = { email: 'info@stoari.com', phone: '+34 610 826 619', tel: '+34610826619', wa: '34610826619' }
 const INSTAGRAM = 'https://www.instagram.com/stoaristudio/'
+const YOUTUBE = 'https://www.youtube.com/@stoaristudio'
 const ADDED = {
   'villa-nora': '2026-12-02', 'puente-romano': '2026-12-02', roadster: '2026-12-02',
   'la-frizione': '2026-12-06', 'de-1948-a-hoy': '2026-12-06', 'la-entrega': '2026-12-06', 'marbella-reel': '2026-12-06',
@@ -194,7 +195,7 @@ function page(sector, lang) {
       </section>
     </main>
     <footer class="s-foot">
-      <p><a href="/${lang}/">STOARI</a>, Marbella, Costa del Sol. <a href="${INSTAGRAM}" rel="noreferrer">Instagram</a></p>
+      <p><a href="/${lang}/">STOARI</a>, Marbella, Costa del Sol. <a href="${INSTAGRAM}" rel="noreferrer">Instagram</a> <a href="${YOUTUBE}" rel="noreferrer">YouTube</a></p>
       <p><a href="/legal/">Legal</a> <a href="/privacy/">Privacy</a> <a href="/cookies/">Cookies</a></p>
     </footer>
   </body>

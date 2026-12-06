@@ -25,6 +25,7 @@ const SITE = 'https://stoari.com'
 const LANGS = ['en', 'es', 'ru']
 const LOCALE = { en: 'en_GB', es: 'es_ES', ru: 'ru_RU' }
 const INSTAGRAM = 'https://www.instagram.com/stoaristudio/'
+const YOUTUBE = 'https://www.youtube.com/@stoaristudio'
 const CONTACT = { email: 'info@stoari.com', phone: '+34 610 826 619', tel: '+34610826619', wa: '34610826619' }
 // When each film went on the site (src/films.ts records the same dates).
 const ADDED = {
@@ -72,7 +73,7 @@ function body(lang) {
   for (const film of FILMS) out.push(`<li><a href="/films/${film.id}.mp4">${esc(film.title)}</a>: ${esc(fc.lines[film.id])}</li>`)
   out.push(`</ul>`)
   out.push(`<h2>${esc(v.contact.title.join(' '))}</h2>`)
-  out.push(`<p><a href="mailto:${CONTACT.email}">${CONTACT.email}</a>, <a href="tel:${CONTACT.tel}">${CONTACT.phone}</a>, <a href="https://wa.me/${CONTACT.wa}">WhatsApp</a>, <a href="${INSTAGRAM}">Instagram</a>. Marbella, Costa del Sol.</p>`)
+  out.push(`<p><a href="mailto:${CONTACT.email}">${CONTACT.email}</a>, <a href="tel:${CONTACT.tel}">${CONTACT.phone}</a>, <a href="https://wa.me/${CONTACT.wa}">WhatsApp</a>, <a href="${INSTAGRAM}">Instagram</a>, <a href="${YOUTUBE}">YouTube</a>. Marbella, Costa del Sol.</p>`)
   out.push(`<p><a href="/legal/">Legal</a> <a href="/privacy/">Privacy</a> <a href="/cookies/">Cookies</a></p>`)
   out.push(`</div>`)
   return out.join('\n')
@@ -106,7 +107,7 @@ function graph(lang, url) {
         address: { '@type': 'PostalAddress', streetAddress: 'Calle Aragón 7, bajo', addressLocality: 'Benalmádena', addressRegion: 'Málaga', addressCountry: 'ES' },
         areaServed: [{ '@type': 'City', name: 'Marbella' }, { '@type': 'Place', name: 'Costa del Sol' }],
         knowsAbout: v.what.sectors.map((s) => s.t),
-        sameAs: [INSTAGRAM],
+        sameAs: [INSTAGRAM, YOUTUBE],
         hasOfferCatalog: { '@type': 'OfferCatalog', name: o.prices.title.filter(Boolean).join(' '), itemListElement: offers },
       },
       { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'STOARI', inLanguage: LANGS, publisher: { '@id': `${SITE}/#studio` } },
