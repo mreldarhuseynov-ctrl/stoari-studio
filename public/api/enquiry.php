@@ -4,6 +4,7 @@ ini_set('display_errors', '0');
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
+header_remove('X-Powered-By');
 
 function respond(int $status, bool $ok): never
 {
@@ -35,7 +36,14 @@ if (!empty($_POST['bot-field'])) {
 $fields = [];
 foreach (['name' => 120, 'email' => 254, 'company' => 120, 'object' => 2000, 'when' => 120, 'service' => 120] as $key => $limit) {
     $value = $_POST[$key] ?? '';
-    if (!is_string($value) || !preg_match('//u', $value)) {
+    // Bytes first: a request with no Content-Length gets past the size check
+    // above, and counting characters in megabytes of text costs memory.
+    if (!is_string($value) || strlen($value) > $limit * 4 || !preg_match('//u', $value)) {
+        respond(422, false);
+    }
+    // Only the description may run over several lines; a line break anywhere
+    // else could fake a field in the email body.
+    if ($key !== 'object' && strpbrk($value, "\r\n") !== false) {
         respond(422, false);
     }
     // Browser maxlength counts UTF-16 units, including two for emoji.
@@ -55,31 +63,43 @@ if ($fields['name'] === '' || $fields['object'] === ''
 
 // Private, short-lived counters contain no enquiry text. The lock keeps
 // concurrent requests from getting around the limit. Proxy headers are ignored.
-$counterPath = sys_get_temp_dir() . '/stoari-enquiry-' . hash('sha256', $_SERVER['REMOTE_ADDR'] ?? 'unknown');
-$counter = fopen($counterPath, 'c+');
-if ($counter === false || !flock($counter, LOCK_EX)) {
-    respond(503, false);
-}
-chmod($counterPath, 0600);
-$saved = json_decode(stream_get_contents($counter), true);
-$now = time();
-$start = is_array($saved) ? (int) ($saved['start'] ?? 0) : 0;
-$count = $now - $start < 600 ? (int) ($saved['count'] ?? 0) : 0;
-if ($count >= 5) {
+// true = within the limit (and counted), false = over it, null = storage failed.
+function withinLimit(string $name, int $limit, int $window): ?bool
+{
+    $path = sys_get_temp_dir() . '/stoari-enquiry-' . $name;
+    $counter = fopen($path, 'c+');
+    if ($counter === false || !flock($counter, LOCK_EX)) {
+        return null;
+    }
+    $saved = json_decode(stream_get_contents($counter), true);
+    $now = time();
+    $start = is_array($saved) ? (int) ($saved['start'] ?? 0) : 0;
+    $count = $now - $start < $window ? (int) ($saved['count'] ?? 0) : 0;
+    $result = false;
+    if ($count < $limit) {
+        $state = json_encode(['start' => $count === 0 ? $now : $start, 'count' => $count + 1]);
+        rewind($counter);
+        $result = ftruncate($counter, 0) && fwrite($counter, $state) === strlen($state) && fflush($counter) ? true : null;
+    }
     flock($counter, LOCK_UN);
     fclose($counter);
-    header('Retry-After: 600');
-    respond(429, false);
+    return $result;
 }
-$state = json_encode(['start' => $count === 0 ? $now : $start, 'count' => $count + 1]);
-rewind($counter);
-if (!ftruncate($counter, 0) || fwrite($counter, $state) !== strlen($state) || !fflush($counter)) {
-    flock($counter, LOCK_UN);
-    fclose($counter);
-    respond(503, false);
+
+// New counter files are private from the moment they exist.
+umask(0077);
+// Five per address in ten minutes, and forty an hour from everyone together:
+// rotating addresses must not be able to flood the studio's inbox.
+foreach ([[hash('sha256', $_SERVER['REMOTE_ADDR'] ?? 'unknown'), 5, 600], ['global', 40, 3600]] as [$name, $limit, $window]) {
+    $allowed = withinLimit($name, $limit, $window);
+    if ($allowed === null) {
+        respond(503, false);
+    }
+    if ($allowed === false) {
+        header('Retry-After: ' . $window);
+        respond(429, false);
+    }
 }
-flock($counter, LOCK_UN);
-fclose($counter);
 
 $message = "New enquiry from stoari.com\n\n"
     . "Name: {$fields['name']}\n"

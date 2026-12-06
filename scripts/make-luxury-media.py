@@ -6,6 +6,7 @@
 new       four films added on 6 Dec 2026 (public/films: mp4, webp, -preview.mp4)
 cards     work cards 07 and 08 (public/v2/card-0N-{wide,tall}.{mp4,webp}) and
           their four gallery frames (public/works/0N-*-{a..d}.webp)
+what      the ten frames inside the pills of «What we film» (public/v2/what-*.webp)
 previews  every <id>-preview.mp4 again at 960 x 540 (540 x 960 upright), cut
           from the full web export at the moment the old 360p preview showed
 
@@ -26,7 +27,8 @@ FILMS = ROOT / 'public' / 'films'
 V2 = ROOT / 'public' / 'v2'
 WORKS = ROOT / 'public' / 'works'
 # Film ids or card numbers after the step names limit the run to those.
-ONLY = {a for a in sys.argv[1:] if a not in ('new', 'cards', 'previews')}
+STEPS = ('new', 'cards', 'previews', 'what')
+ONLY = {a for a in sys.argv[1:] if a not in STEPS}
 T7 = Path('/Volumes/T7/CLIENTES/STOARI')
 SRC = {
     'entrega': Path.home() / 'STOARI/video-personali-robert-higgsfield/16-ryan-mille-storia-sl/La-consegna/scena-22-dialogo-1080/Ryan-Mille-La-Consegna-4K-Dialogo.mp4',
@@ -130,6 +132,21 @@ def cards():
         print(f'card {n}: {slug}')
 
 
+# Frames for the pills in «What we film»: icon name, source (a master above or a film id), time.
+WHAT = [
+    ('house', 'villa-nora', 22.3), ('car', 'costa', 35.2), ('yacht', 'reel', 37.9), ('sofa', 'villa-hd', 19.5),
+    ('drone', 'reel', 38.6), ('fpv', 'fpv-villa', 2.0), ('agent', 'villa-alfa-agent', 3.0), ('crane', 'project-3', 20.5),
+    ('camera', 'villa-alfa-detail', 13.4), ('reel', 'cin-lento', 15.0),
+]
+
+
+def what():
+    for icon, key, at in WHAT:
+        src = SRC[key] if key in SRC else FILMS / f'{key}.mp4'
+        webp(src, at, 'scale=480:254:force_original_aspect_ratio=increase:flags=lanczos,crop=480:254', V2 / f'what-{icon}.webp', q=80)
+    print(f'what: {len(WHAT)} frames')
+
+
 def gray(path, fps, start=None, secs=None, frames=None):
     args = ['ffmpeg', '-loglevel', 'error']
     if start is not None:
@@ -171,10 +188,12 @@ def previews():
 
 
 if __name__ == '__main__':
-    todo = [a for a in sys.argv[1:] if a in ('new', 'cards', 'previews')] or ['new', 'cards', 'previews']
+    todo = [a for a in sys.argv[1:] if a in STEPS] or ['new', 'cards', 'previews']
     if 'new' in todo:
         new_films()
     if 'cards' in todo:
         cards()
     if 'previews' in todo:
         previews()
+    if 'what' in todo:
+        what()

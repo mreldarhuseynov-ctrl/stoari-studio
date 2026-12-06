@@ -18,6 +18,8 @@ export type Film = {
   vertical: boolean
   /** Expected full-export duration; badges use actual media metadata. */
   duration: number
+  /** Films cut in 4:3; the badge reads this instead of guessing 16:9. */
+  ratio?: '4:3'
   /** Explicit for supplied excerpts, including before media metadata loads. */
   excerpt?: boolean
   /** Proper name — the same in every language. */
@@ -38,8 +40,8 @@ export const FILMS: Film[] = [
   { id: 'roadster', kind: 'cars', vertical: false, duration: 40.6, title: 'Roadster' },
   // Added 6 Dec 2026 (scripts/make-luxury-media.py): three generated car films and Robert's Marbella reel.
   { id: 'la-frizione', kind: 'cars', vertical: false, duration: 82.3, title: 'La frizione' },
-  { id: 'de-1948-a-hoy', kind: 'cars', vertical: false, duration: 42.9, title: '1948 · 2026' },
-  { id: 'la-entrega', kind: 'cars', vertical: false, duration: 35.8, title: 'La entrega' },
+  { id: 'de-1948-a-hoy', kind: 'cars', vertical: false, ratio: '4:3', duration: 42.9, title: 'Mission S' },
+  { id: 'la-entrega', kind: 'cars', vertical: false, ratio: '4:3', duration: 35.8, title: 'La entrega' },
   { id: 'marbella-reel', kind: 'luxury', vertical: true, duration: 41, title: 'Marbella' },
   { id: 'ignazio', kind: 'agents', vertical: true, duration: 20, title: 'Ignazio' },
   { id: 'madronal', kind: 'build', vertical: true, duration: 44, title: 'Madronal' },

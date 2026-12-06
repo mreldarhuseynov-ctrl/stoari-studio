@@ -252,9 +252,9 @@ export const OFFER: Record<Lang, Offer> = {
         rows: [
           'Propiedades: gestión de inmuebles',
           'Captación: captación de nuevos inmuebles',
-          'Leads: gestión de leads',
+          'Gestión de contactos',
           'Formularios de captación de solicitudes',
-          'Cualificación de leads',
+          'Cualificación de contactos',
           'Bot de WhatsApp',
           'Llamadas con IA',
         ],

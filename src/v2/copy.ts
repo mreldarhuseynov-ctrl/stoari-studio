@@ -102,7 +102,7 @@ export type V2Copy = {
 
 export const V2: Record<Lang, V2Copy> = {
   en: {
-    descriptor: 'Luxury film studio · Marbella',
+    descriptor: 'Luxury film studio in Marbella',
     nav: {
       work: 'Work',
       films: 'Films',
@@ -158,14 +158,14 @@ export const V2: Record<Lang, V2Copy> = {
     },
     about: {
       label: 'About us',
-      title: 'A film studio for luxury in Marbella\u00a0— villas, supercars and yachts, with drone, FPV and AI under one roof',
+      title: 'A film studio in Marbella for villas, supercars and yachts, with drone, FPV and AI in the same crew',
       paras: [
-        'A listing video shows the house. We film the reason to buy it.',
-        'We shoot villas, apartments and new developments across the Costa del Sol: on camera, from the air and in one FPV flight through the house.',
+        'We film what makes someone want that villa, that car or that yacht.',
+        'We work across the Costa del Sol with camera, drone and FPV, which flies through the house in one take.',
         'What is not built yet, we show with AI, made from your plans.',
-        'You talk to the people who film: one small crew from the first message to the last post.',
+        'There are three of us, and you always talk to the person who films.',
       ],
-      quote: '“If a shot looks impossible, that is the one we want to film”',
+      quote: '"If a shot looks impossible, that is the one we want to film"',
       author: 'The STOARI team',
       role: 'Eldar, Robert and Artur',
       button: 'Start a project',
@@ -210,7 +210,7 @@ export const V2: Record<Lang, V2Copy> = {
   },
 
   es: {
-    descriptor: 'Vídeo para el lujo · Marbella',
+    descriptor: 'Vídeo para el lujo en Marbella',
     nav: {
       work: 'Trabajos',
       films: 'Vídeos',
@@ -266,14 +266,14 @@ export const V2: Record<Lang, V2Copy> = {
     },
     about: {
       label: 'Sobre nosotros',
-      title: 'Un estudio de vídeo para el lujo en Marbella\u00a0— villas, superdeportivos y yates, con dron, FPV e IA bajo un mismo techo',
+      title: 'Un estudio de vídeo en Marbella para villas, superdeportivos y yates, con dron, FPV e IA en el mismo equipo',
       paras: [
-        'Un vídeo de anuncio enseña la casa. Nosotros filmamos la razón para comprarla.',
-        'Grabamos villas, apartamentos y obra nueva en toda la Costa del Sol: con cámara, desde el aire y en un solo vuelo FPV por la casa.',
+        'Grabamos lo que hace que alguien quiera esa villa, ese coche o ese yate.',
+        'Trabajamos en toda la Costa del Sol con cámara, dron y FPV, que recorre la casa en un solo vuelo.',
         'Lo que aún no está construido lo mostramos con IA, a partir de tus planos.',
-        'Hablas con quienes graban: un equipo pequeño del primer mensaje a la última publicación.',
+        'Somos tres, y hablas siempre con quien graba.',
       ],
-      quote: '“Si una toma parece imposible, es la que queremos filmar”',
+      quote: '«Si una toma parece imposible, es la que queremos filmar»',
       author: 'Equipo STOARI',
       role: 'Eldar, Robert y Artur',
       button: 'Empezar un proyecto',
@@ -285,7 +285,7 @@ export const V2: Record<Lang, V2Copy> = {
         '02': ['Villas', 'Apartamentos', 'Interiores', 'Cinco días laborables'],
         '03': ['Aéreas', 'FPV en una toma', 'Sobre el mar', '30–60 segundos'],
         '04': ['A partir de planos', 'De la parcela a la casa', 'Imágenes y vídeo'],
-        '05': ['Inmuebles', 'Leads', 'Bot de WhatsApp', 'Llamadas con IA'],
+        '05': ['Inmuebles', 'Contactos', 'Bot de WhatsApp', 'Llamadas con IA'],
       },
       button: 'Escríbenos',
       keep: 'Sigue bajando',
@@ -322,7 +322,7 @@ export const V2: Record<Lang, V2Copy> = {
   },
 
   ru: {
-    descriptor: 'Съёмка для люкс-сегмента · Марбелья',
+    descriptor: 'Съёмка для люкс-сегмента в Марбелье',
     nav: {
       work: 'Работы',
       films: 'Фильмы',
@@ -378,12 +378,12 @@ export const V2: Record<Lang, V2Copy> = {
     },
     about: {
       label: 'О нас',
-      title: 'Студия видео для люкс-сегмента в Марбелье\u00a0— виллы, суперкары и яхты, дрон, FPV и ИИ под одной крышей',
+      title: 'Студия видео в Марбелье для вилл, суперкаров и яхт, с дроном, FPV и ИИ в одной команде',
       paras: [
-        'Видео для объявления показывает дом. Мы снимаем причину его купить.',
-        'Снимаем виллы, апартаменты и новостройки по всему Коста-дель-Соль: на камеру, с воздуха и одним FPV-пролётом через дом.',
+        'Мы снимаем то, из-за чего человек захочет именно эту виллу, машину или яхту.',
+        'Работаем по всему побережью Коста-дель-Соль с камерой, дроном и FPV, который пролетает через дом одним дублем.',
         'То, что ещё не построено, показываем с помощью ИИ по вашим чертежам.',
-        'Вы говорите с теми, кто снимает: одна небольшая команда от первого сообщения до последнего поста.',
+        'Нас трое, и вы всегда говорите с тем, кто снимает.',
       ],
       quote: '«Если кадр кажется невозможным\u00a0— именно его мы и хотим снять»',
       author: 'Команда STOARI',

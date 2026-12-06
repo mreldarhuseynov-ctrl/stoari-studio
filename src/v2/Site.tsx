@@ -16,7 +16,7 @@ import { LEGAL_COPY } from '../legalCopy'
 import { useDialogFocus } from '../useDialogFocus'
 import { chooseHeroVariant, type HeroVariant } from '../heroMedia'
 import { V2, type V2Copy } from './copy'
-import { Arrow, Close, Icon, Mark, Play, Plus } from './icons'
+import { Arrow, Close, Mark, Play, Plus } from './icons'
 import { initMotion, type Motion } from './motion'
 
 /**
@@ -97,7 +97,7 @@ const KINDS = (['villas', 'cars', 'luxury', 'fpv', 'agents', 'build', 'ai'] as K
 const TEAM = [
   { name: 'Eldar', img: 'team/eldar.webp', ai: false },
   { name: 'Robert', img: 'team/robert.webp', ai: false },
-  { name: 'Artur · FPV', img: 'team/artur.webp' },
+  { name: 'Artur', img: 'team/artur.webp' },
 ]
 const INSTAGRAM = 'https://www.instagram.com/stoaristudio/'
 const waLink = (text: string) => `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(text)}`
@@ -265,7 +265,8 @@ export default function Site() {
     )
     el.querySelectorAll('video[data-autoplay]').forEach((film) => observer.observe(film))
     return () => observer.disconnect()
-  }, [heroVariant])
+    // phone: the card films are different elements once the layout switches shape.
+  }, [heroVariant, phone])
 
   // The hero clip starts when the curtain lifts and plays once, then the loop
   // takes over. Whichever is on plays only on screen and not when paused;
@@ -287,6 +288,9 @@ export default function Site() {
   useEffect(() => {
     if (!dialogOpen) return
     motion.current?.pause()
+    // Nothing keeps playing behind an open film or project.
+    const playing = [...document.querySelectorAll<HTMLVideoElement>('main video')].filter((film) => !film.paused)
+    playing.forEach((film) => film.pause())
     const html = document.documentElement
     const previous = html.style.overflow
     html.style.overflow = 'hidden'
@@ -301,6 +305,7 @@ export default function Site() {
     return () => {
       html.style.overflow = previous
       motion.current?.resume()
+      playing.forEach((film) => film.play().catch(() => undefined))
       document.removeEventListener('keydown', onKey, true)
     }
   }, [dialogOpen])
@@ -527,18 +532,21 @@ export default function Site() {
             </div>
             <span className="mono muted">{String(v.what.items.length).padStart(2, '0')}</span>
           </div>
-          <div className="marquee">
-            <ul className="marquee-track">
-              {[...v.what.items, ...v.what.items].map((item, i) => (
-                <li className="what-card" key={i} aria-hidden={i >= v.what.items.length}>
-                  <Icon name={item.icon} />
-                  <div>
-                    <strong>{item.t}</strong>
-                    <span>{item.d}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
+          {/* Two lines of big words, each with a frame of our own footage. They slide with the scroll, never by themselves. */}
+          <div className="what-rows">
+            {[v.what.items.slice(0, 5), v.what.items.slice(5)].map((row, r) => (
+              <ul className="what-row" key={r}>
+                {row.map((item) => (
+                  <li key={item.icon}>
+                    <span className="what-word">{item.t}</span>
+                    <span className="sr">{item.d}</span>
+                    <span className="what-pill">
+                      <img src={asset(`v2/what-${item.icon}.webp`)} alt="" decoding="async" width="480" height="254" />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ))}
           </div>
         </section>
 
@@ -575,6 +583,7 @@ export default function Site() {
                     <span className="work-media">
                       <img src={media.img} alt="" loading="lazy" />
                       <video
+                        key={media.clip}
                         data-autoplay
                         muted
                         loop
@@ -937,7 +946,7 @@ export default function Site() {
                   <span className="film-media">
                     <img src={filmPoster(film.id)} alt="" loading="lazy" />
                     <span className="work-tags">
-                      <span className="chip">{film.vertical ? '9:16' : '16:9'}</span>
+                      <span className="chip">{film.ratio ?? (film.vertical ? '9:16' : '16:9')}</span>
                     </span>
                     <span className="film-play" aria-hidden="true">
                       <Play />
@@ -1001,7 +1010,7 @@ export default function Site() {
               <div className="people">
                 <img src={asset('team/eldar.webp')} alt="" />
                 <img src={asset('team/robert.webp')} alt="" />
-                <span>Eldar · Robert</span>
+                <span>Eldar &amp; Robert</span>
               </div>
             </div>
             <Enquiry c={c} service={service} clearService={() => setService('')} />
@@ -1170,7 +1179,7 @@ function ProjectDialog({
         <div className="project-head">
           <div>
             <p className="label">
-              {item.s} · {item.k}
+              {item.s} <span className="muted">{item.k}</span>
             </p>
             <h3 className="h-xl">{item.t}</h3>
           </div>

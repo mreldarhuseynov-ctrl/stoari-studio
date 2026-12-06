@@ -369,8 +369,8 @@ export const COPY: Record<Lang, Copy> = {
           ],
         },
         {
-          alt: 'Villa Alfa — interiors and terraces',
-          t: 'Villa Alfa — Interiors',
+          alt: 'Villa Alfa, interiors and terraces',
+          t: 'Villa Alfa, interiors',
           k: 'Marbella',
           s: 'FILM',
           d: 'Interior sequence through living space, bedrooms, spa and pool, cut to the daylight the house actually gets.',
@@ -407,7 +407,7 @@ export const COPY: Record<Lang, Copy> = {
         },
         {
           alt: 'A silver sports car sliding on a gravel viewpoint above the sea',
-          t: '1948 · 2026',
+          t: 'Mission S',
           k: 'Our own concept',
           s: 'CONCEPT FILM',
           d: 'A sports car in two eras: the first one built by hand in a sawmill in 1948, and its descendant on a coast road today. Made with AI, from the first drawing to the last drone shot.',
@@ -531,7 +531,7 @@ export const COPY: Record<Lang, Copy> = {
         {
           n: '05',
           t: 'CRM inmobiliario',
-          d: 'Inmuebles, leads y captación, con bot de WhatsApp y llamadas con IA.',
+          d: 'Inmuebles, contactos y captación, con bot de WhatsApp y llamadas con IA.',
         },
       ],
     },
@@ -568,8 +568,8 @@ export const COPY: Record<Lang, Copy> = {
           ],
         },
         {
-          alt: 'Villa Alfa — interiores y terrazas',
-          t: 'Villa Alfa — Interiores',
+          alt: 'Villa Alfa, interiores y terrazas',
+          t: 'Villa Alfa, interiores',
           k: 'Marbella',
           s: 'VÍDEO',
           d: 'Recorrido por salón, dormitorios, spa y piscina, montado sobre la luz que la casa recibe de verdad.',
@@ -606,7 +606,7 @@ export const COPY: Record<Lang, Copy> = {
         },
         {
           alt: 'Un deportivo plateado derrapando en un mirador de grava sobre el mar',
-          t: '1948 · 2026',
+          t: 'Mission S',
           k: 'Concepto propio',
           s: 'PELÍCULA CONCEPTO',
           d: 'Un deportivo en dos épocas: el primero, hecho a mano en un aserradero en 1948, y su heredero hoy en una carretera de costa. Hecho con IA, del primer dibujo al último plano de dron.',
@@ -768,7 +768,7 @@ export const COPY: Record<Lang, Copy> = {
         },
         {
           alt: 'Вилла Альфа — интерьеры и террасы',
-          t: 'Villa Alfa — интерьеры',
+          t: 'Villa Alfa, интерьеры',
           k: 'Марбелья',
           s: 'СЪЁМКА',
           d: 'Проход по гостиной, спальням, спа и бассейну, смонтированный под тот свет, который дом получает на самом деле.',
@@ -805,7 +805,7 @@ export const COPY: Record<Lang, Copy> = {
         },
         {
           alt: 'Серебристый спорткар в заносе на смотровой площадке над морем',
-          t: '1948 · 2026',
+          t: 'Mission S',
           k: 'Собственный концепт',
           s: 'КОНЦЕПТ-ФИЛЬМ',
           d: 'Спорткар в двух эпохах: первый собран вручную на лесопилке в 1948 году, его наследник сегодня едет по дороге над морем. Сделано с ИИ, от первого эскиза до последнего кадра с дрона.',

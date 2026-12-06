@@ -64,6 +64,9 @@ export function initMotion(root: HTMLElement, onHeroShown?: () => void): Motion 
         return () => cleanups.forEach((fn) => fn?.())
       },
     )
+    // The block above only runs when one of its three conditions holds, which a
+    // touch phone never meets. This one is light enough for every screen.
+    mm.add('(prefers-reduced-motion: no-preference)', () => whatRows(root))
   }, root)
 
   return {
@@ -163,6 +166,23 @@ function heroDrift(root: HTMLElement): Cleanup {
       scrollTrigger: { trigger: media, start: 'top 40%', end: 'bottom top', scrub: true },
     },
   )
+}
+
+/** The two lines of «What we film» slide against each other as the page moves past them. */
+function whatRows(root: HTMLElement): Cleanup {
+  gsap.utils.toArray<HTMLElement>('.what-row', root).forEach((row, i) => {
+    const spare = () => Math.max(0, row.scrollWidth - window.innerWidth)
+    gsap.fromTo(
+      row,
+      // The first line leaves to the left; the second starts on its last words and comes back.
+      { x: () => (i === 0 ? 0 : -spare()) },
+      {
+        x: () => (i === 0 ? -spare() : 0),
+        ease: 'none',
+        scrollTrigger: { trigger: row.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.4, invalidateOnRefresh: true },
+      },
+    )
+  })
 }
 
 /** Cards arrive tipped back, top edge away, and lie flat as they reach the eye line. */
