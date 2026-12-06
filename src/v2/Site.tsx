@@ -55,8 +55,11 @@ type WorkMedia = (typeof WORK_MEDIA)[number]
  * The projects this layout shows, in order. 01 (a visualisation) and 06 (an
  * agent film) stay in content.ts for the first layout only.
  */
-const SHOWN_WORK = ['02', '03', '04', '05']
-const WORK = WORK_MEDIA.map((m, index) => ({ m, index })).filter(({ m }) => SHOWN_WORK.includes(m.n))
+const SHOWN_WORK = ['07', '04', '08', '05', '03']
+const WORK = SHOWN_WORK.map((n) => {
+  const index = WORK_MEDIA.findIndex((m) => m.n === n)
+  return { m: WORK_MEDIA[index], index }
+})
 /**
  * Card media in the card's own shape: 3:2 on wide screens (2160 x 1440, sharp
  * on a retina laptop) and 4:5 on phones (1200 x 1500), where the CSS
@@ -79,13 +82,13 @@ const serviceShot = (n: string, lang: Lang) =>
   })[n] ?? { src: asset('works/02-alfa.webp') }
 
 /** The first six films a visitor sees: real footage, every kind of shoot. */
-const FEATURED = ['villa-nora', 'villa-alfa-tour', 'fpv-villa', 'roadster', 'ultimo-llamada', 'puente-romano']
+const FEATURED = ['la-frizione', 'villa-nora', 'de-1948-a-hoy', 'fpv-villa', 'marbella-reel', 'la-entrega']
 const ORDERED = [...FILMS].sort((a, b) => rank(a) - rank(b))
 function rank(film: Film) {
   const featured = FEATURED.indexOf(film.id)
   return featured === -1 ? 100 + FILMS.indexOf(film) : featured
 }
-const KINDS = (['villas', 'fpv', 'cars', 'agents', 'build', 'ai'] as Kind[]).filter((k) =>
+const KINDS = (['villas', 'cars', 'luxury', 'fpv', 'agents', 'build', 'ai'] as Kind[]).filter((k) =>
   FILMS.some((film) => film.kind === k),
 )
 
@@ -292,11 +295,12 @@ export default function Site() {
       setProject(null)
       setPlayer(null)
     }
-    document.addEventListener('keydown', onKey)
+    // Capture: the film's own controls keep Escape to themselves otherwise.
+    document.addEventListener('keydown', onKey, true)
     return () => {
       html.style.overflow = previous
       motion.current?.resume()
-      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('keydown', onKey, true)
     }
   }, [dialogOpen])
 

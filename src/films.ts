@@ -10,7 +10,7 @@ import type { Lang } from './content'
  * See docs/film-exports.md for the authenticated release download.
  */
 
-export type Kind = 'villas' | 'fpv' | 'cars' | 'agents' | 'build' | 'ai'
+export type Kind = 'villas' | 'fpv' | 'cars' | 'luxury' | 'agents' | 'build' | 'ai'
 
 export type Film = {
   id: string
@@ -36,6 +36,11 @@ export const FILMS: Film[] = [
   { id: 'fpv-villa', kind: 'fpv', vertical: false, duration: 77, title: 'FPV Villa' },
   { id: 'ultimo-llamada', kind: 'fpv', vertical: true, duration: 56, title: 'Última llamada' },
   { id: 'roadster', kind: 'cars', vertical: false, duration: 40.6, title: 'Roadster' },
+  // Added 6 Dec 2026 (scripts/make-luxury-media.py): three generated car films and Robert's Marbella reel.
+  { id: 'la-frizione', kind: 'cars', vertical: false, duration: 82.3, title: 'La frizione' },
+  { id: 'de-1948-a-hoy', kind: 'cars', vertical: false, duration: 42.9, title: '1948 · 2026' },
+  { id: 'la-entrega', kind: 'cars', vertical: false, duration: 35.8, title: 'La entrega' },
+  { id: 'marbella-reel', kind: 'luxury', vertical: true, duration: 41, title: 'Marbella' },
   { id: 'ignazio', kind: 'agents', vertical: true, duration: 20, title: 'Ignazio' },
   { id: 'madronal', kind: 'build', vertical: true, duration: 44, title: 'Madronal' },
   { id: 'project-3', kind: 'build', vertical: false, duration: 47, title: 'Project 3.0' },
@@ -72,12 +77,13 @@ export const FILMS_COPY: Record<Lang, FilmsCopy> = {
   en: {
     eyebrow: '03 — FILMS',
     title: ['The films', ''],
-    lede: 'Property tours, FPV flights and films with agents. Open a video for sound and playback controls.',
+    lede: 'Property tours, supercars, FPV flights and films with agents. Open a video for sound and playback controls.',
     all: 'All',
     kinds: {
       villas: 'Villas',
       fpv: 'FPV',
       cars: 'Cars',
+      luxury: 'Lifestyle',
       agents: 'Agents',
       build: 'Before it is built',
       ai: 'Concept films',
@@ -87,6 +93,10 @@ export const FILMS_COPY: Record<Lang, FilmsCopy> = {
       'villa-nora': 'From the mountains to the sea',
       'puente-romano': 'An apartment for an open house',
       roadster: 'A car in motion',
+      'la-frizione': 'The farmer who answered with a car. AI film',
+      'de-1948-a-hoy': 'A sports car, then and now. AI film',
+      'la-entrega': 'The handover, in 1954 and today. AI film',
+      'marbella-reel': 'Supercars, a jet and the port',
       'cin-lento': 'Slow cinema',
       'villa-alfa-agent': 'With the agent',
       'villa-hd': 'Interiors',
@@ -110,12 +120,13 @@ export const FILMS_COPY: Record<Lang, FilmsCopy> = {
   es: {
     eyebrow: '03 — PELÍCULAS',
     title: ['Los vídeos', ''],
-    lede: 'Recorridos de inmuebles, vuelos FPV y vídeos con agentes. Abre un vídeo para activar el sonido y los controles.',
+    lede: 'Recorridos de inmuebles, superdeportivos, vuelos FPV y vídeos con agentes. Abre un vídeo para activar el sonido y los controles.',
     all: 'Todo',
     kinds: {
       villas: 'Villas',
       fpv: 'FPV',
       cars: 'Coches',
+      luxury: 'Lifestyle',
       agents: 'Agentes',
       build: 'Antes de construir',
       ai: 'Conceptos visuales',
@@ -125,6 +136,10 @@ export const FILMS_COPY: Record<Lang, FilmsCopy> = {
       'villa-nora': 'De la montaña al mar',
       'puente-romano': 'Un apartamento para un open house',
       roadster: 'Un coche en movimiento',
+      'la-frizione': 'El agricultor que respondió con un coche. Película IA',
+      'de-1948-a-hoy': 'Un deportivo, antes y ahora. Película IA',
+      'la-entrega': 'La entrega, en 1954 y hoy. Película IA',
+      'marbella-reel': 'Superdeportivos, un jet y el puerto',
       'cin-lento': 'Cine lento',
       'villa-alfa-agent': 'Con el agente',
       'villa-hd': 'Interiores',
@@ -148,12 +163,13 @@ export const FILMS_COPY: Record<Lang, FilmsCopy> = {
   ru: {
     eyebrow: '03 — ФИЛЬМЫ',
     title: ['Фильмы', ''],
-    lede: 'Туры по объектам, FPV-пролёты и видео с агентами. Откройте видео, чтобы включить звук и управление воспроизведением.',
+    lede: 'Туры по объектам, суперкары, FPV-пролёты и видео с агентами. Откройте видео, чтобы включить звук и управление воспроизведением.',
     all: 'Все',
     kinds: {
       villas: 'Виллы',
       fpv: 'FPV',
       cars: 'Машины',
+      luxury: 'Лайфстайл',
       agents: 'Агенты',
       build: 'До стройки',
       ai: 'Концептуальные фильмы',
@@ -163,6 +179,10 @@ export const FILMS_COPY: Record<Lang, FilmsCopy> = {
       'villa-nora': 'От гор до моря',
       'puente-romano': 'Апартаменты к дню открытых дверей',
       roadster: 'Машина в движении',
+      'la-frizione': 'Фермер, который ответил автомобилем. ИИ-фильм',
+      'de-1948-a-hoy': 'Спорткар тогда и сейчас. ИИ-фильм',
+      'la-entrega': 'Передача ключей: 1954 и сегодня. ИИ-фильм',
+      'marbella-reel': 'Суперкары, джет и порт',
       'cin-lento': 'Медленное кино',
       'villa-alfa-agent': 'С агентом',
       'villa-hd': 'Интерьеры',

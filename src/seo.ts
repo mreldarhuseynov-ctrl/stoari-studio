@@ -1,9 +1,9 @@
 import type { Lang } from './content'
 
 const meta = {
-  en: { title: 'STOARI | Property Video & Photography in Marbella', description: 'Property films, professional photography, drone and social media for estate agents and developers in Marbella and the Costa del Sol.', locale: 'en_GB' },
-  es: { title: 'STOARI | Vídeo y fotografía inmobiliaria en Marbella', description: 'Vídeo inmobiliario, fotografía profesional, dron y redes sociales para inmobiliarias y promotores en Marbella y la Costa del Sol.', locale: 'es_ES' },
-  ru: { title: 'STOARI | Видео и фотосъёмка недвижимости в Марбелье', description: 'Видео недвижимости, профессиональная фотография, дрон и соцсети для агентств и застройщиков в Марбелье и на Коста-дель-Соль.', locale: 'ru_RU' },
+  en: { title: 'STOARI | Luxury Video in Marbella: Property, Supercars, Yachts', description: 'Film, photography, drone and FPV for luxury property, supercars and yachts in Marbella and the Costa del Sol.', locale: 'en_GB' },
+  es: { title: 'STOARI | Vídeo de lujo en Marbella: inmuebles, superdeportivos y yates', description: 'Vídeo, fotografía, dron y FPV para inmuebles de lujo, superdeportivos y yates en Marbella y la Costa del Sol.', locale: 'es_ES' },
+  ru: { title: 'STOARI | Видео для люкс-сегмента в Марбелье: недвижимость, суперкары, яхты', description: 'Видео, фотография, дрон и FPV для элитной недвижимости, суперкаров и яхт в Марбелье и на Коста-дель-Соль.', locale: 'ru_RU' },
 }
 
 export function updateMetadata(lang: Lang) {

@@ -1821,7 +1821,9 @@ button:hover > .roll > span {
   justify-content: center;
   gap: 1rem;
   color: #fff;
-  background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0) 60%);
+  /* Dark enough behind the white line on the brightest frames of the reel. */
+  background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.18) 70%);
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55);
   opacity: 0;
 }
 
@@ -2387,7 +2389,8 @@ button:hover > .roll > span {
   inset: 0;
   z-index: 100;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  /* minmax(0, …): the film takes the room left over and never pushes the buttons under itself. */
+  grid-template-rows: auto minmax(0, 1fr) auto;
   gap: 1rem;
   padding: var(--pad-tiny) var(--pad) var(--pad);
   background: rgba(8, 8, 8, 0.94);
@@ -2444,7 +2447,11 @@ button:hover > .roll > span {
 .player-stage {
   display: grid;
   place-items: center;
+  /* One definite track, so the film's max-height has something to measure against. */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   min-height: 0;
+  height: 100%;
+  overflow: hidden;
 }
 
 .player-stage video {
@@ -2876,5 +2883,12 @@ button:hover > .roll > span {
 
   .reel-cta {
     opacity: 1;
+  }
+}
+
+/* «Servicios y precios» is one unbroken line: on a phone it has to fit the column. */
+@media (max-width: 520px) {
+  .prices .section-head .h-xl {
+    font-size: min(2.8rem, 9.4vw);
   }
 }

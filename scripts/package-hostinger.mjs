@@ -27,7 +27,7 @@ await access('dist/.htaccess')
 // scripts/sharpen-cards.py; the hero-concha files come from the generated
 // La Concha master) and kept out of git, so a machine without it would ship
 // an empty hero and blank work cards.
-const cards = ['02', '03', '04', '05'].flatMap((n) =>
+const cards = ['02', '03', '04', '05', '07', '08'].flatMap((n) =>
   ['wide', 'tall'].flatMap((shape) => [`card-${n}-${shape}.mp4`, `card-${n}-${shape}.webp`]),
 )
 for (const file of [

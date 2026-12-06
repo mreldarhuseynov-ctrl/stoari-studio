@@ -102,7 +102,7 @@ export type V2Copy = {
 
 export const V2: Record<Lang, V2Copy> = {
   en: {
-    descriptor: 'Real estate media · Marbella',
+    descriptor: 'Luxury film studio · Marbella',
     nav: {
       work: 'Work',
       films: 'Films',
@@ -117,7 +117,7 @@ export const V2: Record<Lang, V2Copy> = {
       label: 'We are STOARI',
       lead: 'Filmed',
       words: ['through windows', 'over the sea', 'before it’s built'],
-      services: ['Property films', 'FPV in one take', 'Drone & photo', 'AI visualisation'],
+      services: ['Villas & property', 'Supercars', 'Yachts', 'Luxury brands'],
       scroll: 'Scroll to see it',
     },
     what: {
@@ -125,6 +125,8 @@ export const V2: Record<Lang, V2Copy> = {
       title: 'What we film',
       items: [
         { t: 'Villas', d: 'Tours and details', icon: 'house' },
+        { t: 'Cars', d: 'Speed and detail', icon: 'car' },
+        { t: 'Yachts', d: 'From the water and the air', icon: 'yacht' },
         { t: 'Interiors', d: 'In natural light', icon: 'sofa' },
         { t: 'Drone', d: 'Over the sea', icon: 'drone' },
         { t: 'FPV', d: 'Through windows, one take', icon: 'fpv' },
@@ -132,14 +134,12 @@ export const V2: Record<Lang, V2Copy> = {
         { t: 'New builds', d: 'Before it’s built', icon: 'crane' },
         { t: 'Photography', d: 'Villas and apartments', icon: 'camera' },
         { t: 'Social', d: 'Reels every month', icon: 'reel' },
-        { t: 'Cars', d: 'Speed and detail', icon: 'car' },
-        { t: 'Yachts', d: 'From the water and the air', icon: 'yacht' },
       ],
     },
     work: {
       title: ['Selected', 'Work'],
       label: 'Projects',
-      text: 'Villas, FPV flights and houses that are not built yet. Open a project to see the frames and what the client needed.',
+      text: 'Villas, supercars, FPV flights and houses that are not built yet. Open a project to see the frames and what the client needed.',
       year: '©26',
       hover: 'View project',
       all: 'All films',
@@ -158,7 +158,7 @@ export const V2: Record<Lang, V2Copy> = {
     },
     about: {
       label: 'About us',
-      title: 'A real estate media studio in Marbella\u00a0— film, drone, FPV and AI under one roof',
+      title: 'A film studio for luxury in Marbella\u00a0— villas, supercars and yachts, with drone, FPV and AI under one roof',
       paras: [
         'A listing video shows the house. We film the reason to buy it.',
         'We shoot villas, apartments and new developments across the Costa del Sol: on camera, from the air and in one FPV flight through the house.',
@@ -186,7 +186,7 @@ export const V2: Record<Lang, V2Copy> = {
     prices: {
       label: 'Prices',
       numbers: [
-        { n: 15, d: 'Films on this page' },
+        { n: 22, d: 'Films on this page' },
         { n: 5, d: 'Working days from the shoot to delivery' },
         { n: 3, d: 'Ways to film the impossible' },
       ],
@@ -210,7 +210,7 @@ export const V2: Record<Lang, V2Copy> = {
   },
 
   es: {
-    descriptor: 'Medios inmobiliarios · Marbella',
+    descriptor: 'Vídeo para el lujo · Marbella',
     nav: {
       work: 'Trabajos',
       films: 'Vídeos',
@@ -225,7 +225,7 @@ export const V2: Record<Lang, V2Copy> = {
       label: 'Somos STOARI',
       lead: 'Filmado',
       words: ['a través de ventanas', 'sobre el mar', 'antes de construirse'],
-      services: ['Vídeo inmobiliario', 'FPV en una toma', 'Dron y foto', 'Visualización IA'],
+      services: ['Villas e inmuebles', 'Superdeportivos', 'Yates', 'Marcas de lujo'],
       scroll: 'Desliza para verlo',
     },
     what: {
@@ -233,6 +233,8 @@ export const V2: Record<Lang, V2Copy> = {
       title: 'Lo que filmamos',
       items: [
         { t: 'Villas', d: 'Recorridos y detalles', icon: 'house' },
+        { t: 'Coches', d: 'Velocidad y detalle', icon: 'car' },
+        { t: 'Yates', d: 'Desde el agua y el aire', icon: 'yacht' },
         { t: 'Interiores', d: 'Con luz natural', icon: 'sofa' },
         { t: 'Dron', d: 'Sobre el mar', icon: 'drone' },
         { t: 'FPV', d: 'Entre ventanas, en una toma', icon: 'fpv' },
@@ -240,14 +242,12 @@ export const V2: Record<Lang, V2Copy> = {
         { t: 'Obra nueva', d: 'Antes de construirse', icon: 'crane' },
         { t: 'Fotografía', d: 'Villas y apartamentos', icon: 'camera' },
         { t: 'Redes', d: 'Reels cada mes', icon: 'reel' },
-        { t: 'Coches', d: 'Velocidad y detalle', icon: 'car' },
-        { t: 'Yates', d: 'Desde el agua y el aire', icon: 'yacht' },
       ],
     },
     work: {
       title: ['Trabajos', 'elegidos'],
       label: 'Proyectos',
-      text: 'Villas, vuelos FPV y casas que aún no existen. Abre un proyecto para ver los fotogramas y lo que necesitaba el cliente.',
+      text: 'Villas, superdeportivos, vuelos FPV y casas que aún no existen. Abre un proyecto para ver los fotogramas y lo que necesitaba el cliente.',
       year: '©26',
       hover: 'Ver proyecto',
       all: 'Todos los vídeos',
@@ -266,7 +266,7 @@ export const V2: Record<Lang, V2Copy> = {
     },
     about: {
       label: 'Sobre nosotros',
-      title: 'Un estudio de medios inmobiliarios en Marbella\u00a0— vídeo, dron, FPV e IA bajo un mismo techo',
+      title: 'Un estudio de vídeo para el lujo en Marbella\u00a0— villas, superdeportivos y yates, con dron, FPV e IA bajo un mismo techo',
       paras: [
         'Un vídeo de anuncio enseña la casa. Nosotros filmamos la razón para comprarla.',
         'Grabamos villas, apartamentos y obra nueva en toda la Costa del Sol: con cámara, desde el aire y en un solo vuelo FPV por la casa.',
@@ -294,7 +294,7 @@ export const V2: Record<Lang, V2Copy> = {
     prices: {
       label: 'Precios',
       numbers: [
-        { n: 15, d: 'Vídeos en esta página' },
+        { n: 22, d: 'Vídeos en esta página' },
         { n: 5, d: 'Días laborables del rodaje a la entrega' },
         { n: 3, d: 'Formas de filmar lo imposible' },
       ],
@@ -322,7 +322,7 @@ export const V2: Record<Lang, V2Copy> = {
   },
 
   ru: {
-    descriptor: 'Медиа для недвижимости · Марбелья',
+    descriptor: 'Съёмка для люкс-сегмента · Марбелья',
     nav: {
       work: 'Работы',
       films: 'Фильмы',
@@ -337,7 +337,7 @@ export const V2: Record<Lang, V2Copy> = {
       label: 'Мы\u00a0— STOARI',
       lead: 'Снято',
       words: ['сквозь окна', 'над морем', 'до того, как построено'],
-      services: ['Фильмы о недвижимости', 'FPV одним дублем', 'Дрон и фото', 'ИИ-визуализация'],
+      services: ['Виллы и недвижимость', 'Суперкары', 'Яхты', 'Люксовые бренды'],
       scroll: 'Листайте вниз',
     },
     what: {
@@ -345,6 +345,8 @@ export const V2: Record<Lang, V2Copy> = {
       title: 'Что мы снимаем',
       items: [
         { t: 'Виллы', d: 'Туры и детали', icon: 'house' },
+        { t: 'Машины', d: 'Скорость и детали', icon: 'car' },
+        { t: 'Яхты', d: 'С воды и с воздуха', icon: 'yacht' },
         { t: 'Интерьеры', d: 'При дневном свете', icon: 'sofa' },
         { t: 'Дрон', d: 'Над морем', icon: 'drone' },
         { t: 'FPV', d: 'Сквозь окна, одним дублем', icon: 'fpv' },
@@ -352,14 +354,12 @@ export const V2: Record<Lang, V2Copy> = {
         { t: 'Новостройки', d: 'До того, как построено', icon: 'crane' },
         { t: 'Фото', d: 'Виллы и апартаменты', icon: 'camera' },
         { t: 'Соцсети', d: 'Рилсы каждый месяц', icon: 'reel' },
-        { t: 'Машины', d: 'Скорость и детали', icon: 'car' },
-        { t: 'Яхты', d: 'С воды и с воздуха', icon: 'yacht' },
       ],
     },
     work: {
       title: ['Избранные', 'работы'],
       label: 'Проекты',
-      text: 'Виллы, FPV-полёты и дома, которых ещё нет. Откройте проект, чтобы увидеть кадры и задачу клиента.',
+      text: 'Виллы, суперкары, FPV-полёты и дома, которых ещё нет. Откройте проект, чтобы увидеть кадры и задачу клиента.',
       year: '©26',
       hover: 'Смотреть',
       all: 'Все фильмы',
@@ -378,7 +378,7 @@ export const V2: Record<Lang, V2Copy> = {
     },
     about: {
       label: 'О нас',
-      title: 'Студия медиа для недвижимости в Марбелье\u00a0— кино, дрон, FPV и ИИ под одной крышей',
+      title: 'Студия видео для люкс-сегмента в Марбелье\u00a0— виллы, суперкары и яхты, дрон, FPV и ИИ под одной крышей',
       paras: [
         'Видео для объявления показывает дом. Мы снимаем причину его купить.',
         'Снимаем виллы, апартаменты и новостройки по всему Коста-дель-Соль: на камеру, с воздуха и одним FPV-пролётом через дом.',
@@ -406,7 +406,7 @@ export const V2: Record<Lang, V2Copy> = {
     prices: {
       label: 'Цены',
       numbers: [
-        { n: 15, d: 'фильмов на этой странице' },
+        { n: 22, d: 'фильмов на этой странице' },
         { n: 5, d: 'рабочих дней от съёмки до сдачи' },
         { n: 3, d: 'способа снять невозможное' },
       ],

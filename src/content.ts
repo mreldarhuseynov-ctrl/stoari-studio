@@ -166,6 +166,18 @@ export const WORK_MEDIA = [
       w('06-agent-d.webp'),
     ],
   },
+  {
+    n: '07',
+    img: w('07-costa.webp'),
+    clip: `${import.meta.env.BASE_URL}v2/card-07-tall.mp4`,
+    frames: [w('07-costa-a.webp'), w('07-costa-b.webp'), w('07-costa-c.webp'), w('07-costa-d.webp')],
+  },
+  {
+    n: '08',
+    img: w('08-entrega.webp'),
+    clip: `${import.meta.env.BASE_URL}v2/card-08-tall.mp4`,
+    frames: [w('08-entrega-a.webp'), w('08-entrega-b.webp'), w('08-entrega-c.webp'), w('08-entrega-d.webp')],
+  },
 ]
 
 export type Copy = {
@@ -393,6 +405,22 @@ export const COPY: Record<Lang, Copy> = {
             'The property from the air',
           ],
         },
+        {
+          alt: 'A silver sports car sliding on a gravel viewpoint above the sea',
+          t: '1948 · 2026',
+          k: 'Our own concept',
+          s: 'CONCEPT FILM',
+          d: 'A sports car in two eras: the first one built by hand in a sawmill in 1948, and its descendant on a coast road today. Made with AI, from the first drawing to the last drone shot.',
+          caps: ['The first drawing, 1948', 'Out of the sawmill', 'The coast road, today', 'From above'],
+        },
+        {
+          alt: 'A silver 1950s coupé in a sunlit showroom',
+          t: 'La entrega',
+          k: 'Marbella',
+          s: 'CONCEPT FILM',
+          d: 'The day a car is handed over, in 1954 and today: the cover comes off in a New York showroom, then again in Marbella. Period scenes made with AI, the last shots filmed with a drone.',
+          caps: ['The race car, 1952', 'The showroom, 1954', 'The cover comes off', 'On the road, today'],
+        },
       ],
     },
     method: {
@@ -576,6 +604,22 @@ export const COPY: Record<Lang, Copy> = {
             'La propiedad desde el aire',
           ],
         },
+        {
+          alt: 'Un deportivo plateado derrapando en un mirador de grava sobre el mar',
+          t: '1948 · 2026',
+          k: 'Concepto propio',
+          s: 'PELÍCULA CONCEPTO',
+          d: 'Un deportivo en dos épocas: el primero, hecho a mano en un aserradero en 1948, y su heredero hoy en una carretera de costa. Hecho con IA, del primer dibujo al último plano de dron.',
+          caps: ['El primer dibujo, 1948', 'Fuera del aserradero', 'La carretera de costa, hoy', 'Desde arriba'],
+        },
+        {
+          alt: 'Un cupé plateado de los años cincuenta en un concesionario con sol',
+          t: 'La entrega',
+          k: 'Marbella',
+          s: 'PELÍCULA CONCEPTO',
+          d: 'El día en que se entrega un coche, en 1954 y hoy: la funda cae en un concesionario de Nueva York y vuelve a caer en Marbella. Escenas de época hechas con IA y planos finales rodados con dron.',
+          caps: ['El coche de carreras, 1952', 'El concesionario, 1954', 'Cae la funda', 'En la carretera, hoy'],
+        },
       ],
     },
     method: {
@@ -758,6 +802,22 @@ export const COPY: Record<Lang, Copy> = {
             'Терраса и бассейн',
             'Объект с воздуха',
           ],
+        },
+        {
+          alt: 'Серебристый спорткар в заносе на смотровой площадке над морем',
+          t: '1948 · 2026',
+          k: 'Собственный концепт',
+          s: 'КОНЦЕПТ-ФИЛЬМ',
+          d: 'Спорткар в двух эпохах: первый собран вручную на лесопилке в 1948 году, его наследник сегодня едет по дороге над морем. Сделано с ИИ, от первого эскиза до последнего кадра с дрона.',
+          caps: ['Первый эскиз, 1948', 'У лесопилки', 'Дорога над морем, сегодня', 'Сверху'],
+        },
+        {
+          alt: 'Серебристое купе 1950-х в залитом солнцем автосалоне',
+          t: 'La entrega',
+          k: 'Marbella',
+          s: 'КОНЦЕПТ-ФИЛЬМ',
+          d: 'День, когда машину передают владельцу, в 1954 году и сегодня: чехол снимают в салоне в Нью-Йорке, а потом снова в Марбелье. Исторические сцены сделаны с ИИ, финальные кадры сняты с дрона.',
+          caps: ['Гоночный автомобиль, 1952', 'Автосалон, 1954', 'Чехол снят', 'На дороге, сегодня'],
         },
       ],
     },
