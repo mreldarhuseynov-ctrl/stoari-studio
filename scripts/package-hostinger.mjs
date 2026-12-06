@@ -23,6 +23,8 @@ await access('dist/api/mail-transport.php')
 await access('dist/api/vendor/autoload.php')
 await access('dist/api/.htaccess')
 await access('dist/.htaccess')
+// The language pages carry the words crawlers read (scripts/prerender-pages.mjs).
+for (const lang of ['en', 'es', 'ru']) await access(`dist/${lang}/index.html`)
 // The home page media is rebuilt locally (python3 scripts/make-montage.py and
 // scripts/sharpen-cards.py; the hero-concha files come from the generated
 // La Concha master) and kept out of git, so a machine without it would ship
@@ -34,7 +36,7 @@ for (const file of [
   'hero-concha.mp4', 'hero-concha-landscape.mp4', 'hero-concha-portrait.mp4',
   'hero-concha-loop.mp4', 'hero-concha-loop-landscape.mp4', 'hero-concha-loop-portrait.mp4',
   'hero-concha-poster.jpg', 'hero-concha-poster-landscape.jpg', 'hero-concha-poster-portrait.jpg',
-  'hero-montage.mp4', 'hero-montage-landscape.mp4', 'hero-montage-poster.jpg', 'about-loop.mp4', 'about-poster.jpg',
+  'hero-montage.mp4', 'hero-montage-landscape.mp4', 'hero-montage-poster.webp', 'about-loop.mp4', 'about-poster.webp',
   'svc-social.webp', ...cards,
 ]) {
   await access(`dist/v2/${file}`)

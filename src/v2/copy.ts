@@ -46,7 +46,13 @@ export type V2Copy = {
     services: [string, string, string, string]
     scroll: string
   }
-  what: { label: string; title: string; items: { t: string; d: string; icon: IconName }[] }
+  what: {
+    label: string
+    title: string
+    items: { t: string; d: string; icon: IconName }[]
+    /** The four sectors in words a search engine and a buyer both read. */
+    sectors: { t: string; d: string }[]
+  }
   work: {
     title: [string, string]
     label: string
@@ -102,7 +108,7 @@ export type V2Copy = {
 
 export const V2: Record<Lang, V2Copy> = {
   en: {
-    descriptor: 'Luxury film studio in Marbella',
+    descriptor: 'Media agency for luxury brands in Marbella',
     nav: {
       work: 'Work',
       films: 'Films',
@@ -114,7 +120,7 @@ export const V2: Record<Lang, V2Copy> = {
     },
     hero: {
       title: ['We film the', 'impossible'],
-      label: 'We are STOARI',
+      label: 'Media agency for luxury brands',
       lead: 'Filmed',
       words: ['through windows', 'over the sea', 'before it’s built'],
       services: ['Villas & property', 'Supercars', 'Yachts', 'Luxury brands'],
@@ -134,6 +140,12 @@ export const V2: Record<Lang, V2Copy> = {
         { t: 'New builds', d: 'Before it’s built', icon: 'crane' },
         { t: 'Photography', d: 'Villas and apartments', icon: 'camera' },
         { t: 'Social', d: 'Reels every month', icon: 'reel' },
+      ],
+      sectors: [
+        { t: 'Luxury real estate', d: 'Films, photography, drone and FPV for villas, new developments and the agencies that sell them.' },
+        { t: 'Supercars', d: 'Films for dealers, collectors and car brands, on the road and from the air.' },
+        { t: 'Yachts', d: 'The yacht from the water and from the air, in Puerto Banús and along the coast.' },
+        { t: 'Luxury brands', d: 'Brand films, campaigns and social content that lift how a brand is seen, and films made with AI when a shot cannot be filmed.' },
       ],
     },
     work: {
@@ -158,7 +170,7 @@ export const V2: Record<Lang, V2Copy> = {
     },
     about: {
       label: 'About us',
-      title: 'A film studio in Marbella for villas, supercars and yachts, with drone, FPV and AI in the same crew',
+      title: 'A media agency in Marbella for luxury brands: villas, supercars, yachts and the companies that sell them',
       paras: [
         'We film what makes someone want that villa, that car or that yacht.',
         'We work across the Costa del Sol with camera, drone and FPV, which flies through the house in one take.',
@@ -210,7 +222,7 @@ export const V2: Record<Lang, V2Copy> = {
   },
 
   es: {
-    descriptor: 'Vídeo para el lujo en Marbella',
+    descriptor: 'Agencia de medios para marcas de lujo en Marbella',
     nav: {
       work: 'Trabajos',
       films: 'Vídeos',
@@ -222,7 +234,7 @@ export const V2: Record<Lang, V2Copy> = {
     },
     hero: {
       title: ['Filmamos', 'lo imposible'],
-      label: 'Somos STOARI',
+      label: 'Agencia de medios para marcas de lujo',
       lead: 'Filmado',
       words: ['a través de ventanas', 'sobre el mar', 'antes de construirse'],
       services: ['Villas e inmuebles', 'Superdeportivos', 'Yates', 'Marcas de lujo'],
@@ -242,6 +254,12 @@ export const V2: Record<Lang, V2Copy> = {
         { t: 'Obra nueva', d: 'Antes de construirse', icon: 'crane' },
         { t: 'Fotografía', d: 'Villas y apartamentos', icon: 'camera' },
         { t: 'Redes', d: 'Reels cada mes', icon: 'reel' },
+      ],
+      sectors: [
+        { t: 'Inmobiliaria de lujo', d: 'Vídeo, fotografía, dron y FPV para villas, obra nueva y las agencias que las venden.' },
+        { t: 'Superdeportivos', d: 'Vídeos para concesionarios, coleccionistas y marcas de coches, en carretera y desde el aire.' },
+        { t: 'Yates', d: 'El yate desde el agua y desde el aire, en Puerto Banús y en toda la costa.' },
+        { t: 'Marcas de lujo', d: 'Vídeos de marca, campañas y contenido para redes que suben la percepción de una marca, y vídeos con IA cuando una toma no se puede rodar.' },
       ],
     },
     work: {
@@ -266,7 +284,7 @@ export const V2: Record<Lang, V2Copy> = {
     },
     about: {
       label: 'Sobre nosotros',
-      title: 'Un estudio de vídeo en Marbella para villas, superdeportivos y yates, con dron, FPV e IA en el mismo equipo',
+      title: 'Una agencia de medios en Marbella para marcas de lujo: villas, superdeportivos, yates y las empresas que los venden',
       paras: [
         'Grabamos lo que hace que alguien quiera esa villa, ese coche o ese yate.',
         'Trabajamos en toda la Costa del Sol con cámara, dron y FPV, que recorre la casa en un solo vuelo.',
@@ -322,7 +340,7 @@ export const V2: Record<Lang, V2Copy> = {
   },
 
   ru: {
-    descriptor: 'Съёмка для люкс-сегмента в Марбелье',
+    descriptor: 'Медиаагентство для люксовых брендов в Марбелье',
     nav: {
       work: 'Работы',
       films: 'Фильмы',
@@ -334,7 +352,7 @@ export const V2: Record<Lang, V2Copy> = {
     },
     hero: {
       title: ['Снимаем', 'невозможное'],
-      label: 'Мы\u00a0— STOARI',
+      label: 'Медиаагентство для люксовых брендов',
       lead: 'Снято',
       words: ['сквозь окна', 'над морем', 'до того, как построено'],
       services: ['Виллы и недвижимость', 'Суперкары', 'Яхты', 'Люксовые бренды'],
@@ -354,6 +372,12 @@ export const V2: Record<Lang, V2Copy> = {
         { t: 'Новостройки', d: 'До того, как построено', icon: 'crane' },
         { t: 'Фото', d: 'Виллы и апартаменты', icon: 'camera' },
         { t: 'Соцсети', d: 'Рилсы каждый месяц', icon: 'reel' },
+      ],
+      sectors: [
+        { t: 'Элитная недвижимость', d: 'Видео, фото, дрон и FPV для вилл, новостроек и агентств, которые их продают.' },
+        { t: 'Суперкары', d: 'Ролики для дилеров, коллекционеров и автомобильных брендов, на дороге и с воздуха.' },
+        { t: 'Яхты', d: 'Яхта с воды и с воздуха, в Пуэрто-Банусе и вдоль всего побережья.' },
+        { t: 'Люксовые бренды', d: 'Имиджевые фильмы, кампании и контент для соцсетей, которые поднимают восприятие бренда, и фильмы с ИИ, когда кадр невозможно снять.' },
       ],
     },
     work: {
@@ -378,7 +402,7 @@ export const V2: Record<Lang, V2Copy> = {
     },
     about: {
       label: 'О нас',
-      title: 'Студия видео в Марбелье для вилл, суперкаров и яхт, с дроном, FPV и ИИ в одной команде',
+      title: 'Медиаагентство в Марбелье для люксовых брендов: виллы, суперкары, яхты и компании, которые их продают',
       paras: [
         'Мы снимаем то, из-за чего человек захочет именно эту виллу, машину или яхту.',
         'Работаем по всему побережью Коста-дель-Соль с камерой, дроном и FPV, который пролетает через дом одним дублем.',

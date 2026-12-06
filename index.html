@@ -48,6 +48,11 @@
     <meta name="twitter:image" content="https://stoari.com/og-villa-logo-20261009.jpg" />
     <meta name="twitter:image:alt" content="STOARI logo over a contemporary villa with an infinity pool and Mediterranean sea views in warm evening light" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
+    <!-- The hero poster is the first thing painted: fetch the one this screen will use before anything else.
+         Same rule as chooseHeroVariant in src/heroMedia.ts. -->
+    <link rel="preload" as="image" fetchpriority="high" href="/v2/hero-concha-poster-portrait.jpg" media="(max-width: 820px) and (orientation: portrait)" />
+    <link rel="preload" as="image" fetchpriority="high" href="/v2/hero-concha-poster-landscape.jpg" media="(max-width: 820px) and (orientation: landscape), (min-width: 821px) and (pointer: coarse)" />
+    <link rel="preload" as="image" fetchpriority="high" href="/v2/hero-concha-poster.jpg" media="(min-width: 821px) and (pointer: fine), (min-width: 821px) and (pointer: none)" />
     <link rel="manifest" href="/site.webmanifest?v=stoari-20261006" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://stoari.com/#studio","name":"STOARI","legalName":"Robert Di Gaetano","url":"https://stoari.com/","image":"https://stoari.com/og-villa-logo-20261009.jpg","email":"info@stoari.com","telephone":"+34610826619","address":{"@type":"PostalAddress","streetAddress":"Calle Aragón 7, bajo","addressLocality":"Benalmádena","addressRegion":"Málaga","addressCountry":"ES"},"areaServed":["Marbella","Costa del Sol"],"description":"Property video, photography, drone and social media."}</script>
   </head>

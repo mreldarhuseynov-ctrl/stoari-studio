@@ -110,14 +110,15 @@ function intro(root: HTMLElement, reduce: boolean, lenis: Lenis | null, onShown?
     .set(media, { clipPath: 'inset(16% 12% 0% 12% round 24px)' })
     .to(count, {
       v: 100,
-      duration: 1.25,
+      // Kept short: the counter stands between the visitor and the first frame.
+      duration: 0.55,
       ease: 'power2.inOut',
       onUpdate: () => {
         num.textContent = String(Math.round(count.v))
       },
     })
-    .to(bar, { scaleX: 1, duration: 1.25, ease: 'power2.inOut' }, 0)
-    .to(pre, { yPercent: -100, duration: 1, ease: 'expo.inOut' }, '+=0.12')
+    .to(bar, { scaleX: 1, duration: 0.55, ease: 'power2.inOut' }, 0)
+    .to(pre, { yPercent: -100, duration: 0.75, ease: 'expo.inOut' }, '+=0.05')
     .to(lines, { yPercent: 0, duration: 1.25, ease: 'expo.out', stagger: 0.09 }, '-=0.42')
     .to(rest, { y: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: 0.06 }, '<0.15')
     .to(media, { clipPath: 'inset(0% 0% 0% 0% round 24px)', duration: 1.5, ease: 'expo.out' }, '<')

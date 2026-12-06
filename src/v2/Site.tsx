@@ -48,7 +48,7 @@ const heroKind = () =>
 const heroClip = (variant: HeroVariant) => asset(`v2/hero-concha${variant}.mp4`)
 const heroLoop = (variant: HeroVariant) => asset(`v2/hero-concha-loop${variant}.mp4`)
 const heroPoster = (variant: HeroVariant) => asset(`v2/hero-concha-poster${variant}.jpg`)
-const REEL = { src: asset('v2/hero-montage.mp4'), poster: asset('v2/hero-montage-poster.jpg') }
+const REEL = { src: asset('v2/hero-montage.mp4'), poster: asset('v2/hero-montage-poster.webp') }
 
 type WorkMedia = (typeof WORK_MEDIA)[number]
 /**
@@ -106,6 +106,9 @@ const tidy = (text: string) =>
   (text === text.toUpperCase() ? text.charAt(0) + text.slice(1).toLowerCase() : text).replace(/whatsapp/i, 'WhatsApp')
 
 function initialLang(): Lang {
+  // A language page (/es/, /en/, /ru/) wins over everything else.
+  const fromPath = location.pathname.match(/^\/(en|es|ru)(?:\/|$)/)?.[1]
+  if (fromPath) return fromPath as Lang
   try {
     const saved = localStorage.getItem('stoari.lang')
     if (saved && (LANGS as readonly string[]).includes(saved)) return saved as Lang
@@ -188,6 +191,10 @@ export default function Site() {
       /* private mode */
     }
     updateMetadata(lang)
+    // On a language page, switching language moves to that language's page.
+    if (/^\/(en|es|ru)\/?$/.test(location.pathname) && location.pathname !== `/${lang}/`) {
+      history.replaceState(null, '', `/${lang}/${location.hash}`)
+    }
     const id = requestAnimationFrame(() => motion.current?.refresh())
     return () => cancelAnimationFrame(id)
   }, [lang])
@@ -258,6 +265,8 @@ export default function Site() {
       (entries) =>
         entries.forEach(({ target, isIntersecting }) => {
           const film = target as HTMLVideoElement
+          // Posters of the films further down arrive with them, not with the first screen.
+          if (isIntersecting && film.dataset.poster && !film.getAttribute('poster')) film.poster = film.dataset.poster
           if (isIntersecting && !still && film.dataset.paused !== 'true') film.play().catch(() => undefined)
           else film.pause()
         }),
@@ -486,7 +495,8 @@ export default function Site() {
                 muted
                 loop
                 playsInline
-                preload="auto"
+                // Waits for the curtain: the clip in front is what the first screen needs.
+                preload={heroShown ? 'auto' : 'none'}
                 aria-hidden="true"
                 onPlaying={() => setHeroLoopLive(true)}
               >
@@ -499,7 +509,8 @@ export default function Site() {
                 data-done={heroLoopLive || undefined}
                 muted
                 playsInline
-                preload="auto"
+                // Metadata only until the curtain lifts: the poster has the line to itself meanwhile.
+                preload={heroShown ? 'auto' : 'metadata'}
                 poster={heroPoster(heroVariant)}
                 aria-hidden="true"
                 onEnded={() => setHeroLooping(true)}
@@ -548,6 +559,14 @@ export default function Site() {
               </ul>
             ))}
           </div>
+          <ul className="what-sectors">
+            {v.what.sectors.map((sector) => (
+              <li key={sector.t}>
+                <h3>{sector.t}</h3>
+                <p>{sector.d}</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* ---------- work ---------- */}
@@ -581,7 +600,7 @@ export default function Site() {
                     aria-label={`${item.t}, ${item.k} — ${v.work.hover}`}
                   >
                     <span className="work-media">
-                      <img src={media.img} alt="" loading="lazy" />
+                      <img src={media.img} alt={item.alt} loading="lazy" width={phone ? 1200 : 2160} height={phone ? 1500 : 1440} />
                       <video
                         key={media.clip}
                         data-autoplay
@@ -589,7 +608,6 @@ export default function Site() {
                         loop
                         playsInline
                         preload="none"
-                        poster={media.img}
                         src={media.clip}
                         aria-hidden="true"
                       />
@@ -697,7 +715,7 @@ export default function Site() {
               loop
               playsInline
               preload="none"
-              poster={asset('v2/about-poster.jpg')}
+              data-poster={asset('v2/about-poster.webp')}
               src={asset('v2/about-loop.mp4')}
               aria-hidden="true"
             />
@@ -790,7 +808,7 @@ export default function Site() {
                   loop
                   playsInline
                   preload="none"
-                  poster={REEL.poster}
+                  data-poster={REEL.poster}
                   src={asset('v2/hero-montage-landscape.mp4')}
                   aria-hidden="true"
                 />
@@ -944,7 +962,7 @@ export default function Site() {
                   aria-label={`${film.title} — ${fc.lines[film.id]}`}
                 >
                   <span className="film-media">
-                    <img src={filmPoster(film.id)} alt="" loading="lazy" />
+                    <img src={filmPoster(film.id)} alt={`${film.title}, ${fc.lines[film.id]}`} loading="lazy" width={film.vertical ? 720 : 1280} height={film.vertical ? 1280 : 720} />
                     <span className="work-tags">
                       <span className="chip">{film.ratio ?? (film.vertical ? '9:16' : '16:9')}</span>
                     </span>
@@ -1008,8 +1026,8 @@ export default function Site() {
                 </li>
               </ul>
               <div className="people">
-                <img src={asset('team/eldar.webp')} alt="" />
-                <img src={asset('team/robert.webp')} alt="" />
+                <img src={asset('team/eldar.webp')} alt="Eldar" width={256} height={256} loading="lazy" />
+                <img src={asset('team/robert.webp')} alt="Robert" width={256} height={256} loading="lazy" />
                 <span>Eldar &amp; Robert</span>
               </div>
             </div>

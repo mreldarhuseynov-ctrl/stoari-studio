@@ -947,7 +947,8 @@ button:hover > .roll > span {
 }
 
 .what-row li:nth-child(even) .what-word {
-  color: var(--grey-2);
+  /* 3.4:1 on the paper: the floor for text this large. */
+  color: #88877f;
 }
 
 .what-pill {
@@ -963,6 +964,73 @@ button:hover > .roll > span {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.what-sectors {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  padding: 2.5rem var(--pad) 0;
+  border-top: 1px solid var(--line);
+  margin: 2rem var(--pad) 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.what-sectors h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.what-sectors p {
+  margin-top: 0.5rem;
+  color: var(--grey);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 991px) {
+  .what-sectors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .what-sectors {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* The static copy in each language page is for readers without JavaScript and
+   for crawlers; the page itself replaces it as soon as it starts. */
+@media (scripting: enabled) {
+  .prerender {
+    display: none;
+  }
+}
+
+.prerender {
+  max-width: 46rem;
+  padding: 2rem 1.5rem 4rem;
+  line-height: 1.55;
+}
+
+.prerender h1 {
+  font-size: 2.4rem;
+  line-height: 1.05;
+  margin-bottom: 1rem;
+}
+
+.prerender h2 {
+  font-size: 1.4rem;
+  margin: 2rem 0 0.5rem;
+}
+
+.prerender h3 {
+  font-size: 1.05rem;
+  margin: 1.25rem 0 0.25rem;
 }
 
 /* ---------- work ---------- */
