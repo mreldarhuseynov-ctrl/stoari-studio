@@ -46,7 +46,8 @@ NEW = [
 CARDS = [
     # The slide on the gravel only (33.25–35.75 s); the car ends in the middle of the frame.
     ('07', 'costa', 'costa', 33.3, 2.3, (1.0, 9.0, 28.4, 40.4), 1.9, 0.5),
-    ('08', 'entrega', 'entrega', 8.55, 1.8, (0.6, 9.0, 31.6, 34.9), 0.5, 0.35),
+    # The cover coming off at the 1964 show (48.2–50.1 s), still on the uncovered car.
+    ('08', 'frizione', 'frizione', 48.2, 1.9, (3.0, 6.0, 49.95, 74.3), 1.75, 0.5),
 ]
 
 
