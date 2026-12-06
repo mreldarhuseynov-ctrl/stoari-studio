@@ -36,7 +36,7 @@ for (const file of [
   'hero-concha.mp4', 'hero-concha-landscape.mp4', 'hero-concha-portrait.mp4',
   'hero-concha-loop.mp4', 'hero-concha-loop-landscape.mp4', 'hero-concha-loop-portrait.mp4',
   'hero-concha-poster.jpg', 'hero-concha-poster-landscape.jpg', 'hero-concha-poster-portrait.jpg',
-  'hero-montage.mp4', 'hero-montage-landscape.mp4', 'hero-montage-poster.webp', 'about-loop.mp4', 'about-poster.webp',
+  'hero-montage.mp4', 'hero-montage-landscape.mp4', 'hero-montage-poster.webp',
   'svc-social.webp', ...cards,
 ]) {
   await access(`dist/v2/${file}`)

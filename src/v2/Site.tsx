@@ -708,18 +708,7 @@ export default function Site() {
               {v.about.title}
             </h2>
           </div>
-          <div className="about-media">
-            <video
-              data-autoplay
-              muted
-              loop
-              playsInline
-              preload="none"
-              data-poster={asset('v2/about-poster.webp')}
-              src={asset('v2/about-loop.mp4')}
-              aria-hidden="true"
-            />
-          </div>
+          {/* No film here: it was a cut of the showreel, which plays in full further down (Robert, 6 Dec 2026). */}
           <div className="about-body">
             <figure data-reveal>
               <blockquote className="quote">{v.about.quote}</blockquote>

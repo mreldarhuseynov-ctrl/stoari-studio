@@ -1570,23 +1570,6 @@ button:hover > .roll > span {
   align-items: start;
 }
 
-.about-media {
-  position: relative;
-  margin-top: clamp(2.5rem, 5vw, 4.5rem);
-  aspect-ratio: 21 / 9;
-  border-radius: var(--r-xl);
-  overflow: hidden;
-  background: #cfcabd;
-}
-
-.about-media video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .about-body {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1661,10 +1644,6 @@ button:hover > .roll > span {
   .about-top,
   .about-body {
     grid-template-columns: 1fr;
-  }
-
-  .about-media {
-    aspect-ratio: 4 / 5;
   }
 }
 
