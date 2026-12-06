@@ -966,6 +966,36 @@ button:hover > .roll > span {
   object-fit: cover;
 }
 
+/* On a phone the two sliding lines showed one word at a time with empty
+   margins around it. Here the words wrap instead, all ten readable at once,
+   inside the page margins, and arrive one after the other (motion.ts). */
+@media (max-width: 767px) {
+  .what-rows {
+    gap: 0;
+    overflow: visible;
+    padding: 0.25rem var(--pad) 0.5rem;
+    font-size: clamp(2rem, 9.6vw, 2.9rem);
+  }
+
+  .what-row {
+    flex-wrap: wrap;
+    width: auto;
+    padding: 0;
+    gap: 0.12em 0.28em;
+    white-space: normal;
+    will-change: auto;
+  }
+
+  .what-row li {
+    white-space: nowrap;
+    gap: 0.22em;
+  }
+
+  .what-pill {
+    height: 0.62em;
+  }
+}
+
 .what-sectors {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

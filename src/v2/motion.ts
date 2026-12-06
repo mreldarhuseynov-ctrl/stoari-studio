@@ -65,7 +65,8 @@ export function initMotion(root: HTMLElement, onHeroShown?: () => void): Motion 
     )
     // The block above only runs when one of its three conditions holds, which a
     // touch phone never meets. This one is light enough for every screen.
-    mm.add('(prefers-reduced-motion: no-preference)', () => whatRows(root))
+    mm.add('(prefers-reduced-motion: no-preference) and (min-width: 768px)', () => whatRows(root))
+    mm.add('(prefers-reduced-motion: no-preference) and (max-width: 767px)', () => whatWords(root))
   }, root)
 
   return {
@@ -182,6 +183,20 @@ function whatRows(root: HTMLElement): Cleanup {
         scrollTrigger: { trigger: row.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.4, invalidateOnRefresh: true },
       },
     )
+  })
+}
+
+/** On a phone the words of «What we film» wrap; they rise in one after the other instead of sliding. */
+function whatWords(root: HTMLElement): Cleanup {
+  const words = gsap.utils.toArray<HTMLElement>('.what-row li', root)
+  if (!words.length) return
+  gsap.from(words, {
+    y: 26,
+    opacity: 0,
+    duration: 0.8,
+    ease: 'expo.out',
+    stagger: 0.05,
+    scrollTrigger: { trigger: words[0].closest('.what-rows'), start: 'top 85%', once: true },
   })
 }
 
