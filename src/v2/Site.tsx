@@ -50,7 +50,10 @@ const heroKind = () =>
 const heroClip = (variant: HeroVariant) => asset(`v2/hero-concha${variant}.mp4`)
 const heroLoop = (variant: HeroVariant) => asset(`v2/hero-concha-loop${variant}.mp4`)
 const heroPoster = (variant: HeroVariant) => asset(`v2/hero-concha-poster${variant}.jpg`)
-const REEL = { src: asset('v2/hero-montage.mp4'), poster: asset('v2/hero-montage-poster.webp') }
+// Showreel v14 (7 Dec 2026, built in RDP-Editing-Studio-v2/projects/stoari/showreel-sito): the version query makes browsers
+// that cached Eldar's first cut fetch the new files.
+const REEL_V = '?v=20261207'
+const REEL = { src: asset(`v2/hero-montage.mp4${REEL_V}`), poster: asset(`v2/hero-montage-poster.webp${REEL_V}`) }
 
 type WorkMedia = (typeof WORK_MEDIA)[number]
 /**
@@ -805,7 +808,7 @@ export default function Site() {
                   playsInline
                   preload="none"
                   data-poster={REEL.poster}
-                  src={asset('v2/hero-montage-landscape.mp4')}
+                  src={asset(`v2/hero-montage-landscape.mp4${REEL_V}`)}
                   aria-hidden="true"
                 />
                 <button type="button" className="reel-cta" onClick={() => setPlayer({ kind: 'reel' })}>
