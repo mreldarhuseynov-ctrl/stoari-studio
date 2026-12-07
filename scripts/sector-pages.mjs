@@ -11,6 +11,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { SECTORS, SECTOR_UI, sectorPath } from '../src/sectors.ts'
 import { OFFER } from '../src/offer.ts'
 import { FILMS, FILMS_COPY } from '../src/films.ts'
+import { GUIDES, GUIDES_UI, guidePath, guidesHubPath } from '../src/guides.ts'
 
 const SITE = 'https://stoari.com'
 const LANGS = ['es', 'en', 'ru']
@@ -108,6 +109,11 @@ function page(sector, lang) {
         </figure>`).join('')
   const faq = [...c.faq, ...COMMON_FAQ.map((i) => o.faq.items[i])]
     .map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join('\n        ')
+  // The guides written for this sector (src/guides.ts), and the way to all of them.
+  const guides = [
+    ...GUIDES.filter((g) => g.sectors.includes(sector.id) && g.copy[lang]).map((g) => `<li><a href="${guidePath(g, lang)}">${esc(g.copy[lang].h1)}</a></li>`),
+    `<li><a href="${guidesHubPath(lang)}">${esc(GUIDES_UI[lang].all)}</a></li>`,
+  ].join('')
   const card = (s, main) => `
         <article class="s-price${main ? ' is-main' : ''}">
           <h3>${esc(s.t)}</h3>
@@ -185,6 +191,10 @@ function page(sector, lang) {
         ${faq}
       </section>
       <section class="s-block">
+        <h2>${esc(GUIDES_UI[lang].hub)}</h2>
+        <ul class="s-others">${guides}</ul>
+      </section>
+      <section class="s-block">
         <h2>${esc(ui.other)}</h2>
         <ul class="s-others">${SECTORS.filter((s) => s.id !== sector.id).map((s) => `<li><a href="${sectorPath(s, lang)}">${esc(s.copy[lang].h1)}</a></li>`).join('')}</ul>
       </section>
@@ -217,7 +227,7 @@ for (const sector of SECTORS) {
 const sitemap = await readFile('dist/sitemap.xml', 'utf8')
 const entries = SECTORS.flatMap((sector) => LANGS.map((lang) => {
   const alt = LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${sectorPath(sector, l)}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${sectorPath(sector, 'en')}"/>`
-  return `  <url><loc>${SITE}${sectorPath(sector, lang)}</loc><lastmod>2026-12-06</lastmod>${alt}</url>`
+  return `  <url><loc>${SITE}${sectorPath(sector, lang)}</loc><lastmod>2026-12-07</lastmod>${alt}</url>`
 }))
 await writeFile('dist/sitemap.xml', sitemap.replace('</urlset>', `${entries.join('\n')}\n</urlset>`))
 console.log(`sector pages: ${written.length} written`)

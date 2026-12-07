@@ -103,7 +103,7 @@ export type V2Copy = {
     call: string
     email: string
   }
-  footer: { pages: string; follow: string; write: string; top: string }
+  footer: { pages: string; guides: string; follow: string; write: string; top: string }
 }
 
 export const V2: Record<Lang, V2Copy> = {
@@ -215,6 +215,7 @@ export const V2: Record<Lang, V2Copy> = {
     },
     footer: {
       pages: 'Pages',
+      guides: 'Guides',
       follow: 'Follow',
       write: 'Write to us',
       top: 'Back to top',
@@ -333,6 +334,7 @@ export const V2: Record<Lang, V2Copy> = {
     },
     footer: {
       pages: 'Páginas',
+      guides: 'Guías',
       follow: 'Síguenos',
       write: 'Escríbenos',
       top: 'Volver arriba',
@@ -451,6 +453,7 @@ export const V2: Record<Lang, V2Copy> = {
     },
     footer: {
       pages: 'Страницы',
+      guides: 'Гиды',
       follow: 'Мы в соцсетях',
       write: 'Написать нам',
       top: 'Наверх',

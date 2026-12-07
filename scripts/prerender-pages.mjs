@@ -18,6 +18,7 @@ import { OFFER } from '../src/offer.ts'
 import { FILMS, FILMS_COPY } from '../src/films.ts'
 import { META } from '../src/seo.ts'
 import { SECTORS, sectorPath } from '../src/sectors.ts'
+import { GUIDES, GUIDES_UI, guidePath, guidesHubPath } from '../src/guides.ts'
 
 const SECTOR_ORDER = ['real-estate', 'cars', 'yachts', 'brands']
 
@@ -32,7 +33,7 @@ const ADDED = {
   'villa-nora': '2026-12-02', 'puente-romano': '2026-12-02', roadster: '2026-12-02',
   'la-frizione': '2026-12-06', 'de-1948-a-hoy': '2026-12-06', 'la-entrega': '2026-12-06', 'marbella-reel': '2026-12-06',
 }
-const LASTMOD = '2026-12-06'
+const LASTMOD = '2026-12-07'
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const pageUrl = (lang) => (lang ? `${SITE}/${lang}/` : `${SITE}/`)
@@ -60,6 +61,8 @@ function body(lang) {
     out.push(`<h3><a href="${page}">${esc(s.t)}</a></h3><p>${esc(s.d)}</p>`)
   })
   out.push(`<p>${esc(v.what.items.map((i) => `${i.t}: ${i.d}`).join('. '))}.</p>`)
+  const guides = GUIDES.filter((g) => g.copy[lang]).map((g) => `<li><a href="${guidePath(g, lang)}">${esc(g.copy[lang].h1)}</a></li>`)
+  out.push(`<h2>${esc(GUIDES_UI[lang].hub)}</h2><ul>${guides.join('')}<li><a href="${guidesHubPath(lang)}">${esc(GUIDES_UI[lang].all)}</a></li></ul>`)
   out.push(`<h2>${esc(o.prices.title.filter(Boolean).join(' '))}</h2>`)
   out.push(`<h3>${esc(main.t)}: ${esc(price(main.price))}</h3><ul>${main.rows.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`)
   for (const s of o.prices.singles) {

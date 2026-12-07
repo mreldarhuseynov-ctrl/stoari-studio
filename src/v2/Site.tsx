@@ -19,6 +19,7 @@ import { V2, type V2Copy } from './copy'
 import { Arrow, Close, Mark, Play, Plus } from './icons'
 import { initMotion, type Motion } from './motion'
 import { SECTORS, sectorPath, type SectorId } from '../sectors'
+import { guidesHubPath } from '../guides'
 
 /**
  * The second layout: one long editorial page in the order a buyer reads it —
@@ -1049,6 +1050,9 @@ export default function Site() {
                     </a>
                   </li>
                 ))}
+                <li>
+                  <a href={guidesHubPath(lang)}>{v.footer.guides}</a>
+                </li>
               </ul>
             </div>
             <div className="footer-col">

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node --experimental-strip-types --no-warnings scripts/prerender-pages.mjs && node --experimental-strip-types --no-warnings scripts/sector-pages.mjs",
+    "build": "tsc -b && vite build && node --experimental-strip-types --no-warnings scripts/prerender-pages.mjs && node --experimental-strip-types --no-warnings scripts/sector-pages.mjs && node --experimental-strip-types --no-warnings scripts/guide-pages.mjs",
     "build:hostinger": "composer install --no-dev --no-interaction --prefer-dist && VITE_ENQUIRY_ENDPOINT=/api/enquiry.php npm run build",
     "test:enquiry-client": "node --experimental-strip-types scripts/enquiry-client-selftest.mjs",
     "test:enquiry": "node scripts/enquiry-selftest.mjs",
