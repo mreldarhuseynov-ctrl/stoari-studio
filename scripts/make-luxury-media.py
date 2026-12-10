@@ -3,7 +3,7 @@
 
     python3 scripts/make-luxury-media.py [new] [cards] [previews] [id or card number ...]
 
-new       four films added on 6 Dec 2026 (public/films: mp4, webp, -preview.mp4)
+new       four films added on 6 Dec 2026, two on 10 Dec (public/films: mp4, webp, -preview.mp4)
 cards     work cards 07 and 08 (public/v2/card-0N-{wide,tall}.{mp4,webp}) and
           their four gallery frames (public/works/0N-*-{a..d}.webp)
 what      the ten frames inside the pills of «What we film» (public/v2/what-*.webp)
@@ -35,6 +35,8 @@ SRC = {
     'costa': T7 / 'IA GENERAL/COLOR PORSCHE.mp4',
     'reel': T7 / 'REEL01-car/export/REEL01-STOARI completo4k.mp4',
     'frizione': T7 / 'IA GENERAL/COLOR LAMBORGHINI v33.mp4',
+    'revuelto': Path.home() / 'STOARI/video-personali-robert-higgsfield/21-revuelto-neve/export/21-revuelto-neve_reel_master.mp4',
+    'villa': Path.home() / 'RDP-Editing-Studio-v2/projects/stoari/villa-dalla-pianta/out/villa_reel_v21.mp4',
 }
 # id, source, start, end (None = to the end), poster at, preview from
 NEW = [
@@ -42,7 +44,12 @@ NEW = [
     ('la-entrega', 'entrega', 0.0, 35.8, 9.0, 30.6),
     ('de-1948-a-hoy', 'costa', 0.0, None, 34.2, 32.6),
     ('marbella-reel', 'reel', 0.0, 41.0, 16.4, 15.6),
+    # Added 10 Dec 2026: the Revuelto in the snow and the villa from the floor plan (reel v21), whole.
+    ('revuelto-nieve', 'revuelto', 0.0, None, 11.5, 9.0),
+    ('villa-desde-el-plano', 'villa', 0.0, None, 13.4, 12.4),
 ]
+# Masters cut at 30 fps keep it: the snow drive at 24 fps drops frames. The rest are 24.
+FPS = {'revuelto-nieve': 30}
 # card n, slug, source, clip start, seconds, frame times a..d, still at (s into the clip),
 # where the upright crop sits across the frame (0 = left edge, 1 = right edge)
 CARDS = [
@@ -99,7 +106,7 @@ def new_films():
         scale = "scale=w=1080:h=-2" if upright else "scale=w=-2:h=1080"
         run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', f'{start:.3f}', '-t', f'{length:.3f}', '-i', str(src),
              '-map', '0:v:0', '-map', '0:a:0',
-             '-vf', f'fps=24,{scale}:flags=lanczos,{fade},format=yuv420p',
+             '-vf', f'fps={FPS.get(fid, 24)},{scale}:flags=lanczos,{fade},format=yuv420p',
              '-af', f'afade=t=out:st={length - 1.2:.3f}:d=1.2',
              '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high', '-crf', '21',
              '-maxrate', '8M', '-bufsize', '16M', '-c:a', 'aac', '-b:a', '160k',

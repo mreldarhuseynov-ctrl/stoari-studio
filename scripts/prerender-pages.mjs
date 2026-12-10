@@ -32,8 +32,9 @@ const CONTACT = { email: 'info@stoari.com', phone: '+34 610 826 619', tel: '+346
 const ADDED = {
   'villa-nora': '2026-12-02', 'puente-romano': '2026-12-02', roadster: '2026-12-02',
   'la-frizione': '2026-12-06', 'de-1948-a-hoy': '2026-12-06', 'la-entrega': '2026-12-06', 'marbella-reel': '2026-12-06',
+  'revuelto-nieve': '2026-12-10', 'villa-desde-el-plano': '2026-12-10',
 }
-const LASTMOD = '2026-12-07'
+const LASTMOD = '2026-12-10'
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const pageUrl = (lang) => (lang ? `${SITE}/${lang}/` : `${SITE}/`)

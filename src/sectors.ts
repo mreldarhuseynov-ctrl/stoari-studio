@@ -37,7 +37,7 @@ export const SECTORS: Sector[] = [
   {
     id: 'real-estate',
     slug: { es: 'video-inmobiliario-lujo-marbella', en: 'luxury-real-estate-video-marbella', ru: 'video-elitnoy-nedvizhimosti-marbella' },
-    films: ['villa-nora', 'villa-alfa-tour', 'fpv-villa', 'puente-romano', 'villa-hd', 'project-3'],
+    films: ['villa-nora', 'villa-alfa-tour', 'fpv-villa', 'puente-romano', 'villa-hd', 'project-3', 'villa-desde-el-plano'],
     copy: {
       es: {
         title: 'Vídeo inmobiliario de lujo en Marbella | STOARI',
@@ -176,7 +176,7 @@ export const SECTORS: Sector[] = [
   {
     id: 'cars',
     slug: { es: 'video-coches-lujo-marbella', en: 'supercar-video-marbella', ru: 'video-superkarov-marbella' },
-    films: ['la-frizione', 'de-1948-a-hoy', 'la-entrega', 'roadster'],
+    films: ['la-frizione', 'de-1948-a-hoy', 'la-entrega', 'roadster', 'revuelto-nieve'],
     // The Mission S sliding on the gravel above the sea, the first work card.
     hero: { src: '/v2/card-07-wide.mp4?v=20261206', poster: '/v2/card-07-wide.webp?v=20261206' },
     copy: {

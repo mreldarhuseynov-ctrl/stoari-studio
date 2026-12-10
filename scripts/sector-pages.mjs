@@ -22,6 +22,7 @@ const YOUTUBE = 'https://www.youtube.com/@stoaristudio'
 const ADDED = {
   'villa-nora': '2026-12-02', 'puente-romano': '2026-12-02', roadster: '2026-12-02',
   'la-frizione': '2026-12-06', 'de-1948-a-hoy': '2026-12-06', 'la-entrega': '2026-12-06', 'marbella-reel': '2026-12-06',
+  'revuelto-nieve': '2026-12-10', 'villa-desde-el-plano': '2026-12-10',
 }
 // Common questions from offer.ts that hold for every sector: delivery, ownership, travel, payment, weather.
 const COMMON_FAQ = [0, 3, 5, 6, 7]
@@ -227,7 +228,7 @@ for (const sector of SECTORS) {
 const sitemap = await readFile('dist/sitemap.xml', 'utf8')
 const entries = SECTORS.flatMap((sector) => LANGS.map((lang) => {
   const alt = LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${sectorPath(sector, l)}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${sectorPath(sector, 'en')}"/>`
-  return `  <url><loc>${SITE}${sectorPath(sector, lang)}</loc><lastmod>2026-12-07</lastmod>${alt}</url>`
+  return `  <url><loc>${SITE}${sectorPath(sector, lang)}</loc><lastmod>2026-12-10</lastmod>${alt}</url>`
 }))
 await writeFile('dist/sitemap.xml', sitemap.replace('</urlset>', `${entries.join('\n')}\n</urlset>`))
 console.log(`sector pages: ${written.length} written`)
