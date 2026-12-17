@@ -37,7 +37,7 @@ export const SECTORS: Sector[] = [
   {
     id: 'real-estate',
     slug: { es: 'video-inmobiliario-lujo-marbella', en: 'luxury-real-estate-video-marbella', ru: 'video-elitnoy-nedvizhimosti-marbella' },
-    films: ['villa-nora', 'villa-alfa-tour', 'fpv-villa', 'puente-romano', 'villa-hd', 'project-3', 'villa-desde-el-plano'],
+    films: ['villa-nora', 'villa-alfa-tour', 'fuengirola-1', 'fuengirola-2', 'fpv-villa', 'puente-romano', 'villa-hd', 'project-3', 'villa-desde-el-plano'],
     copy: {
       es: {
         title: 'Vídeo inmobiliario de lujo en Marbella | STOARI',
@@ -107,7 +107,7 @@ export const SECTORS: Sector[] = [
   {
     id: 'yachts',
     slug: { es: 'video-yates-marbella', en: 'yacht-video-marbella', ru: 'video-yakht-marbella' },
-    films: ['marbella-reel', 'fpv-villa'],
+    films: ['yacht-rey', 'lina-marina', 'marbella-reel'],
     // La Concha with yachts crossing, the opening of the main page.
     hero: { src: '/v2/hero-concha-loop.mp4', poster: '/v2/hero-concha-poster.jpg' },
     copy: {
