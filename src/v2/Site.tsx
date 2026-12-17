@@ -74,7 +74,7 @@ const PHONE = '(max-width: 767px)'
 const cardMedia = (m: WorkMedia, phone: boolean) => {
   const base = asset(`v2/card-${m.n}-${phone ? 'tall' : 'wide'}`)
   // The server lets browsers keep these a week: a new cut needs a new address.
-  return { img: `${base}.webp?v=20261217b`, clip: `${base}.mp4?v=20261217b` }
+  return { img: `${base}.webp?v=20261217c`, clip: `${base}.mp4?v=20261217c` }
 }
 const workFrames = (m: WorkMedia, caps: string[]) => m.frames.map((src, i) => ({ src, cap: caps[i] }))
 
